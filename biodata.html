@@ -1,0 +1,1635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biodata - Nur Athirah | IMD318</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* ==========================================
+           MATCHED BOLD GEORGIA ITALIC LOWERCASE HEADER TITLE ("my profile 🎀")
+           ========================================== */
+        .clean-bio-heading {
+            font-family: 'Georgia', 'Times New Roman', serif !important;
+            font-style: italic !important;
+            font-weight: 700 !important;
+            text-transform: lowercase !important;
+            letter-spacing: 0.02em;
+            line-height: 1.15;
+            padding: 6px 10px 4px;
+        }
+
+        .bio-title-ribbon {
+            font-style: normal;
+            margin-left: 4px;
+        }
+
+        /* ==========================================
+           BIODATA ZINE — ABOUT ME + CD/ALBUM SONGS + ARTICLES + COMFORT TRAY
+           ========================================== */
+        .zine-spread-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        /* ---------- SPREAD 1: ABOUT ME ---------- */
+        .about-spread {
+            position: relative;
+            display: grid;
+            grid-template-columns: 0.95fr 1.15fr;
+            min-height: 500px;
+            background-color: var(--oat-sheet);
+            border: 1px solid var(--oat-border);
+            box-shadow: 0 10px 24px rgba(36, 9, 11, 0.16);
+            overflow: hidden;
+        }
+
+        .about-scattered-heading {
+            position: absolute;
+            top: 26px;
+            left: 45.2%;
+            transform: translateX(-50%);
+            z-index: 6;
+            margin: 0;
+            padding: 0;
+            border: none !important;
+            text-decoration: none !important;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            font-style: italic;
+            font-weight: 400;
+            font-size: 2.6rem;
+            line-height: 1;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+
+        .about-scattered-heading span {
+            display: inline-block;
+        }
+
+        .about-scattered-heading .ch-a {
+            color: #EFEAE2;
+            transform: translate(-10px, -4px) rotate(-9deg);
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+        }
+        .about-scattered-heading .ch-b {
+            color: #EFEAE2;
+            transform: translate(-5px, 4px) rotate(6deg);
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+        }
+        .about-scattered-heading .ch-o {
+            color: #EFEAE2;
+            transform: translate(-2px, -5px) rotate(-7deg);
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+        }
+        .about-scattered-heading .ch-u {
+            color: #EFEAE2;
+            transform: translate(1px, 3px) rotate(8deg);
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+        }
+        .about-scattered-heading .ch-t {
+            color: #24090B;
+            transform: translate(4px, -6px) rotate(-10deg);
+            text-shadow: 0 0 8px rgba(239, 234, 226, 0.95), 0 2px 4px rgba(0, 0, 0, 0.25);
+        }
+        .about-scattered-heading .ch-m {
+            color: #24090B;
+            margin-left: 14px;
+            transform: translate(6px, 4px) rotate(7deg);
+            text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
+        }
+        .about-scattered-heading .ch-e {
+            color: #3B1214;
+            transform: translate(10px, -3px) rotate(-6deg);
+            text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
+        }
+
+        .about-left-bg {
+            position: relative;
+            background-color: var(--blood-main);
+            padding: 32px 26px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            gap: 18px;
+            overflow: hidden;
+        }
+
+        .about-left-bg > img.pattern-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.75;
+            filter: brightness(1.15) contrast(1.15);
+            border: none;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .vintage-frame-top {
+            position: relative;
+            z-index: 2;
+            width: 200px;
+            background-color: var(--oat-sheet);
+            padding: 9px;
+            border: 3px solid var(--oat-ivory);
+            outline: 2px solid var(--oat-border);
+            transform: rotate(-3.5deg);
+            box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35);
+        }
+
+        .vintage-frame-top img {
+            width: 100%;
+            height: 205px;
+            object-fit: cover;
+            border: 1px solid var(--oat-border);
+        }
+
+        .vintage-frame-bottom {
+            position: relative;
+            z-index: 2;
+            align-self: flex-end;
+            width: 190px;
+            background-color: var(--oat-sheet);
+            padding: 9px;
+            border: 3px solid var(--oat-ivory);
+            outline: 2px solid var(--oat-border);
+            transform: rotate(3.5deg);
+            box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35);
+        }
+
+        .vintage-frame-bottom img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border: 1px solid var(--oat-border);
+        }
+
+        .about-right-col {
+            padding: 88px 34px 30px;
+            background-color: var(--oat-sheet);
+            color: var(--ink-dark);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .about-prose-block {
+            background-color: var(--oat-ivory);
+            border: 1px solid var(--oat-border);
+            padding: 12px 15px;
+            transform: rotate(-0.8deg) translateX(5px);
+            box-shadow: 0 5px 12px rgba(36, 9, 11, 0.08);
+        }
+
+        .about-prose-block p {
+            margin: 0 0 8px;
+            font-family: 'Georgia', serif;
+            font-size: 0.86rem;
+            line-height: 1.45;
+            color: var(--ink-muted);
+        }
+
+        .about-prose-block p:last-child {
+            margin-bottom: 0;
+        }
+
+        .about-bio-table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--oat-ivory);
+            border: 1px solid var(--oat-border);
+            font-size: 0.83rem;
+            transform: rotate(0.8deg) translateX(-4px);
+            box-shadow: 0 6px 14px rgba(36, 9, 11, 0.09);
+        }
+
+        .about-bio-table th,
+        .about-bio-table td {
+            padding: 5px 10px;
+            border-bottom: 1px solid var(--oat-border);
+            text-align: left;
+            vertical-align: top;
+        }
+
+        .about-bio-table tr:last-child th,
+        .about-bio-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .about-bio-table th {
+            width: 32%;
+            color: var(--blood-main);
+            font-weight: bold;
+        }
+
+        /* ---------- SPREAD 2: KIRI FAVOURITE SONGS + ALBUM SQUARES & HALF-CD, KANAN ARTICLES ---------- */
+        .media-spread {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            align-items: stretch;
+            border: 1px solid var(--oat-border);
+            box-shadow: 0 10px 24px rgba(36, 9, 11, 0.16);
+        }
+
+        .vinyl-side-box {
+            position: relative;
+            background-color: var(--oat-sheet);
+            padding: 22px 0 44px 20px;
+            min-height: 460px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            overflow: hidden;
+        }
+
+        .songs-left-col {
+            position: relative;
+            z-index: 3;
+            flex: 0 0 245px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .songs-script-heading {
+            margin: 0 0 4px 8px;
+            padding: 0;
+            border: none !important;
+            text-decoration: none !important;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            font-style: italic;
+            font-weight: 400;
+            font-size: 1.85rem;
+            color: var(--blood-main);
+            line-height: 1.05;
+        }
+
+        .song-note-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .album-square-card {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            padding: 5px 7px;
+            border: 1px solid var(--blood-main);
+            box-shadow: 0 4px 10px rgba(36, 9, 11, 0.16);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .album-square-card img.album-thumb {
+            flex: 0 0 42px;
+            width: 42px;
+            height: 42px;
+            object-fit: cover;
+            border: 1px solid var(--oat-border);
+            background-color: var(--oat-sheet);
+        }
+
+        .album-square-meta {
+            min-width: 0;
+        }
+
+        .album-square-card.tone-burgundy {
+            background-color: var(--blood-main);
+            color: var(--oat-ivory);
+        }
+
+        .album-square-card.tone-cream {
+            background-color: var(--oat-ivory);
+            color: var(--blood-main);
+        }
+
+        .album-square-card.tone-dark {
+            background-color: var(--blood-deep);
+            color: var(--oat-ivory);
+        }
+
+        .album-square-card:nth-child(1) { transform: rotate(-1.8deg) translateX(8px); }
+        .album-square-card:nth-child(2) { transform: rotate(1.6deg) translateX(18px); }
+        .album-square-card:nth-child(3) { transform: rotate(-1.4deg) translateX(10px); }
+        .album-square-card:nth-child(4) { transform: rotate(1.8deg) translateX(20px); }
+        .album-square-card:nth-child(5) { transform: rotate(-1.5deg) translateX(8px); }
+        .album-square-card:nth-child(6) { transform: rotate(1.4deg) translateX(16px); }
+
+        .album-square-card:hover {
+            transform: rotate(0deg) scale(1.03);
+            box-shadow: 0 7px 14px rgba(36, 9, 11, 0.24);
+        }
+
+        .album-square-card strong {
+            display: block;
+            font-size: 0.73rem;
+            margin-bottom: 1px;
+        }
+
+        .album-square-card span {
+            display: block;
+            font-size: 0.66rem;
+            line-height: 1.25;
+        }
+
+        .album-square-card.tone-burgundy span,
+        .album-square-card.tone-dark span {
+            color: #DEC8C3;
+        }
+
+        .album-square-card.tone-cream span {
+            color: var(--ink-muted);
+        }
+
+        .half-cd-peek {
+            position: relative;
+            z-index: 2;
+            margin-left: auto;
+            margin-right: -200px;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            overflow: hidden;
+            flex-shrink: 0;
+            border: 2px solid var(--oat-border);
+            box-shadow: -10px 12px 26px rgba(0, 0, 0, 0.28);
+            transition: transform 0.5s ease;
+        }
+
+        .vinyl-side-box:hover .half-cd-peek {
+            transform: rotate(16deg);
+        }
+
+        .half-cd-peek img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border: none;
+        }
+
+        .music-notes-top,
+        .music-notes-bottom {
+            position: absolute;
+            z-index: 5;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+
+        .music-notes-top {
+            top: 10px;
+            right: 215px;
+            transform: translateY(-8px);
+        }
+
+        .music-notes-bottom {
+            bottom: 10px;
+            right: 215px;
+            transform: translateY(8px);
+        }
+
+        .vinyl-side-box:hover .music-notes-top,
+        .vinyl-side-box:hover .music-notes-bottom {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .music-note-symbol {
+            font-family: 'Georgia', serif;
+            font-size: 1.5rem;
+            line-height: 1;
+            color: var(--blood-main);
+            text-shadow: 0 2px 8px rgba(239, 234, 226, 0.95);
+            animation: floatNote 1.8s ease-in-out infinite;
+        }
+
+        .music-note-symbol:nth-child(2) {
+            font-size: 1.28rem;
+            color: var(--blood-accent);
+            animation-delay: 0.25s;
+        }
+
+        .music-note-symbol:nth-child(3) {
+            font-size: 1.42rem;
+            animation-delay: 0.5s;
+        }
+
+        @keyframes floatNote {
+            0%, 100% {
+                transform: translateY(0px) rotate(-6deg);
+            }
+            50% {
+                transform: translateY(-6px) rotate(8deg);
+            }
+        }
+
+        /* Kanan: Panel Gelap ARTICLES */
+        .dark-editorial-panel {
+            position: relative;
+            background-color: var(--blood-main);
+            color: var(--oat-ivory);
+            padding: 24px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .dark-editorial-panel > img.pattern-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.75;
+            filter: brightness(1.15) contrast(1.15);
+            border: none;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .dark-panel-top {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 8px;
+        }
+
+        .dark-panel-heading {
+            margin: 0;
+            padding: 0;
+            border: none !important;
+            text-decoration: none !important;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            font-style: italic;
+            font-weight: 400;
+            font-size: 1.75rem;
+            color: #FFFFFF !important;
+            line-height: 1.1;
+            text-align: right;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .cream-stars {
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            color: #EFEAE2;
+            font-style: normal;
+            font-size: 1.05rem;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+        }
+
+        .stamp-photo-frame {
+            flex: 0 0 112px;
+            width: 112px;
+            background-color: var(--oat-sheet);
+            padding: 5px;
+            border: 2px dashed var(--oat-ivory);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+        }
+
+        .stamp-photo-frame img {
+            width: 100%;
+            height: 112px;
+            object-fit: cover;
+            border: none;
+        }
+
+        .dark-articles-block {
+            position: relative;
+            z-index: 2;
+            border-top: 1px solid rgba(239, 234, 226, 0.28);
+            padding-top: 12px;
+        }
+
+        .article-clean-links {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .article-clean-item {
+            display: block;
+            padding: 9px 12px;
+            background-color: rgba(36, 9, 11, 0.8);
+            border: 1px solid rgba(239, 234, 226, 0.28);
+            color: var(--oat-ivory);
+            text-decoration: none;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .article-clean-item:hover {
+            background-color: rgba(36, 9, 11, 0.97);
+            transform: translateY(-2px);
+        }
+
+        .article-clean-item strong {
+            display: block;
+            font-size: 0.85rem;
+            margin-bottom: 2px;
+        }
+
+        .article-clean-item span {
+            display: block;
+            font-size: 0.75rem;
+            color: #DEC8C3;
+        }
+
+        /* ---------- SPREAD 3: STRIPES BG + TOP HEADING + TRAY & ITEMS ---------- */
+        .stripes-tray-section {
+            position: relative;
+            padding: 18px 14px 26px;
+            border: 1px solid var(--oat-border);
+            box-shadow: 0 10px 24px rgba(36, 9, 11, 0.18);
+            overflow: hidden;
+            background-color: var(--oat-sheet);
+            background-image: repeating-linear-gradient(
+                90deg,
+                var(--blood-main) 0px,
+                var(--blood-main) 34px,
+                var(--oat-sheet) 34px,
+                var(--oat-sheet) 68px
+            );
+        }
+
+        .comfort-tray-heading {
+            position: relative;
+            z-index: 6;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            margin: 0 auto 8px;
+            pointer-events: none;
+        }
+
+        .cutout-word {
+            display: inline-block;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            font-style: italic;
+            font-weight: 700;
+            font-size: clamp(1.45rem, 2.7vw, 2.1rem);
+            line-height: 1;
+            padding: 5px 12px;
+            border-radius: 6px;
+            box-shadow: 0 4px 10px rgba(24, 5, 7, 0.35);
+        }
+
+        .cutout-word.w-whats {
+            background-color: var(--oat-ivory);
+            color: var(--blood-main);
+            border: 2px solid var(--blood-main);
+            transform: rotate(-4deg);
+        }
+
+        .cutout-word.w-in {
+            background-color: var(--blood-main);
+            color: var(--oat-ivory);
+            border: 2px solid var(--oat-ivory);
+            transform: rotate(3.5deg);
+        }
+
+        .cutout-word.w-my {
+            background-color: var(--oat-ivory);
+            color: var(--blood-deep);
+            border: 2px solid var(--blood-main);
+            transform: rotate(-3deg);
+        }
+
+        .cutout-word.w-comfort {
+            background-color: var(--blood-deep);
+            color: var(--oat-ivory);
+            border: 2px solid var(--oat-ivory);
+            transform: rotate(3deg);
+        }
+
+        .cutout-word.w-tray {
+            background-color: var(--oat-ivory);
+            color: var(--blood-main);
+            border: 2px solid var(--blood-main);
+            transform: rotate(-2.5deg);
+        }
+
+        /* Saiz dulang dikekalkan, tidak boleh ditekan */
+        .tray-stage {
+            position: relative;
+            z-index: 2;
+            max-width: 1460px;
+            width: 100%;
+            height: 700px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            user-select: none;
+        }
+
+        .tray-custom-img {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border: none !important;
+            box-shadow: none !important;
+            background: transparent !important;
+            z-index: 1;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .tray-inner-scatter {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -48%);
+            z-index: 4;
+            width: 960px;
+            max-width: 92%;
+            height: 510px;
+            pointer-events: none;
+        }
+
+        .tray-item-btn {
+            position: absolute;
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+            line-height: 0;
+            display: inline-block;
+            cursor: pointer;
+            pointer-events: auto;
+            z-index: 5;
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .tray-item-btn img {
+            object-fit: contain;
+            mix-blend-mode: multiply;
+            display: block;
+            border: none !important;
+            box-shadow: none !important;
+            background: transparent !important;
+            pointer-events: none;
+        }
+
+        .pos-chess {
+            top: -120px;
+            left: 13%;
+            transform: rotate(-7deg);
+            z-index: 6;
+        }
+        .pos-chess img {
+            width: 365px;
+            height: 495px;
+        }
+        .pos-chess:hover {
+            transform: translateY(-7px) rotate(-2deg) scale(1.06);
+        }
+
+        .pos-sudoku {
+            top: -65px;
+            left: 37%;
+            transform: rotate(4deg);
+            z-index: 5;
+        }
+        .pos-sudoku img {
+            width: 325px;
+            height: 448px;
+            transform: scale(1.78);
+            transform-origin: center center;
+        }
+        .pos-sudoku:hover {
+            transform: translateY(-7px) rotate(0deg) scale(1.06);
+        }
+
+        .pos-movies {
+            top: 8px;
+            left: 55%;
+            transform: rotate(3deg);
+            z-index: 6;
+        }
+        .pos-movies img {
+            width: 380px;
+            height: 292px;
+        }
+        .pos-movies:hover {
+            transform: translateY(-7px) rotate(-1deg) scale(1.07);
+        }
+
+        .pos-matcha {
+            top: 132px;
+            left: 9%;
+            transform: rotate(-4deg);
+            z-index: 7;
+        }
+        .pos-matcha img {
+            width: 375px;
+            height: 322px;
+        }
+        .pos-matcha:hover {
+            transform: translateY(-7px) rotate(2deg) scale(1.07);
+        }
+
+        /* Basket buku dianjakkan ke kanan sedikit */
+        .pos-books {
+            top: 215px;
+            left: 29.5%;
+            transform: rotate(-2deg);
+            z-index: 8;
+        }
+        .pos-books img {
+            width: 370px;
+            height: 260px;
+        }
+        .pos-books:hover {
+            transform: translateY(-7px) rotate(2deg) scale(1.07);
+        }
+
+        .pos-cookie {
+            top: 192px;
+            left: 53.5%;
+            transform: rotate(4deg);
+            z-index: 7;
+        }
+        .pos-cookie img {
+            width: 370px;
+            height: 303px;
+        }
+        .pos-cookie:hover {
+            transform: translateY(-7px) rotate(0deg) scale(1.07);
+        }
+
+        /* ---------- MOVE TO TOP ANCHOR BUTTON ---------- */
+        .move-to-top-wrap {
+            display: flex;
+            justify-content: center;
+            margin-top: 22px;
+        }
+
+        .move-to-top-btn {
+            display: inline-block;
+            background-color: var(--oat-ivory);
+            color: var(--blood-main);
+            border: 1.5px solid var(--blood-main);
+            border-radius: 999px;
+            padding: 8px 18px;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            font-style: italic;
+            font-weight: 700;
+            font-size: 0.88rem;
+            text-decoration: none;
+            text-transform: lowercase;
+            letter-spacing: 0.02em;
+            box-shadow: 0 6px 14px rgba(36, 9, 11, 0.16);
+            transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .move-to-top-btn:hover {
+            background-color: var(--blood-main);
+            color: var(--oat-ivory);
+            transform: translateY(-2px);
+        }
+
+        /* ---------- MODAL (CHESS, SUDOKU, FAVOURITE BOOKS, MOVIES, MEALS & DRINKS) ---------- */
+        .game-modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 999;
+            background-color: rgba(20, 4, 6, 0.78);
+            justify-content: center;
+            align-items: center;
+            padding: 18px;
+        }
+
+        .game-modal-backdrop.open {
+            display: flex;
+        }
+
+        .game-modal-box {
+            width: 100%;
+            max-width: 520px;
+            background-color: var(--oat-sheet);
+            border: 3px solid var(--blood-main);
+            padding: 22px 24px;
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
+            color: var(--ink-dark);
+            max-height: 92vh;
+            overflow-y: auto;
+        }
+
+        .game-modal-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--oat-border);
+            padding-bottom: 10px;
+            margin-bottom: 14px;
+        }
+
+        .game-modal-top h3 {
+            margin: 0;
+            font-family: 'Georgia', serif;
+            font-style: italic;
+            font-size: 1.45rem;
+            color: var(--blood-main);
+        }
+
+        .game-close-btn {
+            background-color: var(--blood-main);
+            color: var(--oat-ivory);
+            border: none;
+            padding: 5px 12px;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        .game-status-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px;
+            font-size: 0.84rem;
+            color: var(--blood-main);
+            font-weight: bold;
+        }
+
+        .game-action-btn {
+            background-color: var(--blood-main);
+            color: var(--oat-ivory);
+            border: 1px solid var(--blood-deep);
+            padding: 5px 11px;
+            font-size: 0.78rem;
+            cursor: pointer;
+        }
+
+        .chess-board {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            width: 100%;
+            max-width: 400px;
+            aspect-ratio: 1 / 1;
+            margin: 0 auto;
+            border: 2px solid var(--blood-deep);
+        }
+
+        .chess-square {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: clamp(1.35rem, 4vw, 2.1rem);
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .chess-square.light {
+            background-color: var(--oat-ivory);
+            color: #1A080A;
+        }
+
+        .chess-square.dark {
+            background-color: var(--blood-main);
+            color: #FFFFFF;
+        }
+
+        .chess-square.selected {
+            outline: 3px solid #D4A359;
+            outline-offset: -3px;
+            background-color: #7A2B2E;
+        }
+
+        .sudoku-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            max-width: 280px;
+            margin: 0 auto 12px;
+            border: 2px solid var(--blood-main);
+        }
+
+        .sudoku-cell {
+            width: 100%;
+            height: 60px;
+            text-align: center;
+            font-size: 1.25rem;
+            font-weight: bold;
+            border: 1px solid var(--oat-border);
+            background-color: var(--oat-sheet);
+            color: var(--blood-main);
+        }
+
+        .sudoku-cell:nth-child(2n) {
+            border-right: 2px solid var(--blood-main);
+        }
+
+        .sudoku-cell:nth-child(n+5):nth-child(-n+8) {
+            border-bottom: 2px solid var(--blood-main);
+        }
+
+        .sudoku-cell[readonly] {
+            background-color: var(--oat-ivory);
+            color: var(--blood-deep);
+        }
+
+        .game-msg {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 0.85rem;
+            min-height: 20px;
+            color: var(--blood-main);
+            font-weight: bold;
+        }
+
+        .modal-entries-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .modal-entry-card {
+            background-color: var(--oat-ivory);
+            border: 1px solid var(--oat-border);
+            border-left: 4px solid var(--blood-main);
+            padding: 10px 13px;
+        }
+
+        .modal-entry-card strong {
+            display: block;
+            font-size: 0.92rem;
+            color: var(--blood-main);
+            margin-bottom: 2px;
+        }
+
+        .modal-entry-card .entry-meta {
+            display: block;
+            font-size: 0.76rem;
+            color: var(--ink-muted);
+            margin-bottom: 4px;
+        }
+
+        .modal-entry-card p {
+            margin: 0;
+            font-size: 0.8rem;
+            line-height: 1.4;
+            color: var(--ink-dark);
+        }
+
+        @media (max-width: 960px) {
+            .about-spread,
+            .media-spread {
+                grid-template-columns: 1fr;
+            }
+
+            .about-scattered-heading {
+                position: static;
+                transform: none;
+                text-align: center;
+                margin-top: 16px;
+            }
+
+            .about-scattered-heading span {
+                color: var(--blood-main) !important;
+                text-shadow: none !important;
+                margin-left: 0 !important;
+                transform: none !important;
+            }
+
+            .about-right-col {
+                padding: 20px;
+            }
+
+            .about-prose-block,
+            .about-bio-table {
+                transform: none;
+            }
+
+            .vinyl-side-box {
+                padding: 22px 22px 48px;
+                min-height: auto;
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .songs-left-col {
+                flex: none;
+            }
+
+            .songs-script-heading {
+                margin-left: 0;
+            }
+
+            .album-square-card:nth-child(n) {
+                transform: none;
+            }
+
+            .half-cd-peek {
+                margin: 14px auto 0;
+                width: 280px;
+                height: 280px;
+            }
+
+            .music-notes-top,
+            .music-notes-bottom {
+                right: 20px;
+            }
+
+            .tray-stage {
+                height: 380px;
+            }
+
+            .tray-inner-scatter {
+                width: 410px;
+                max-width: 94%;
+                height: 260px;
+            }
+
+            .pos-chess { top: -44px; left: 12%; }
+            .pos-chess img { width: 172px; height: 230px; }
+
+            .pos-sudoku { top: -22px; left: 37%; }
+            .pos-sudoku img {
+                width: 156px;
+                height: 212px;
+                transform: scale(1.65);
+            }
+
+            .pos-movies { top: 10px; left: 54%; }
+            .pos-movies img { width: 168px; height: 130px; }
+
+            .pos-matcha { top: 76px; left: 9%; }
+            .pos-matcha img { width: 168px; height: 144px; }
+
+            .pos-books { top: 116px; left: 29%; }
+            .pos-books img { width: 170px; height: 120px; }
+
+            .pos-cookie { top: 106px; left: 52.5%; }
+            .pos-cookie img { width: 164px; height: 135px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="top" class="binder-header">
+        <div class="binder-title-wrap">
+            <p class="binder-kicker">personal zine &amp; notes</p>
+            <h1 class="binder-heading clean-bio-heading">my profile <span class="bio-title-ribbon" aria-hidden="true">&#127872;</span></h1>
+        </div>
+        <nav class="binder-tabs" aria-label="Portfolio Divider Tabs">
+            <a href="index.html" class="binder-tab">homepage</a>
+            <a href="biodata.html" class="binder-tab active">biodata</a>
+            <a href="experience.html" class="binder-tab">experience</a>
+            <a href="education.html" class="binder-tab">education</a>
+            <a href="family.html" class="binder-tab">family</a>
+            <a href="gallery.html" class="binder-tab">gallery</a>
+            <a href="contact.html" class="binder-tab">contact</a>
+        </nav>
+    </header>
+
+    <main class="binder-main">
+
+        <div class="zine-spread-stack">
+
+            <!-- 1. ATAS: ABOUT ME -->
+            <section class="about-spread">
+                <h2 class="about-scattered-heading">
+                    <span class="ch-a">a</span><span class="ch-b">b</span><span class="ch-o">o</span><span class="ch-u">u</span><span class="ch-t">t</span>
+                    <span class="ch-m">m</span><span class="ch-e">e</span>
+                </h2>
+
+                <div class="about-left-bg">
+                    <img src="images/lace burgundy.jpg" alt="" class="pattern-bg">
+
+                    <div class="vintage-frame-top">
+                        <img src="images/mini tyra.jpeg" alt="Nur Athirah">
+                    </div>
+
+                    <!-- Guna gambar yang sama buat sementara; ganti src bila nak masukkan gambar lain -->
+                    <div class="vintage-frame-bottom">
+                        <img src="images/biodata picture.jpg" alt="Nur Athirah Frame 2">
+                    </div>
+                </div>
+
+                <div class="about-right-col">
+                    <div class="about-prose-block">
+                        <p>
+                            Nur Athirah binti Yusof, 20 years old, born on 26 April 2006 at Hospital Putrajaya, Putrajaya. Pursuing studies in Information Management while collecting quiet thoughts, stories, and everyday moments.
+                        </p>
+                        <p>
+                            Outside coursework, I spend time reading Substack essays, listening to podcasts, watching movies, and playing chess and Sudoku.
+                        </p>
+                    </div>
+
+                    <table class="about-bio-table">
+                        <tr>
+                            <th>Full Name</th>
+                            <td>Nur Athirah binti Yusof</td>
+                        </tr>
+                        <tr>
+                            <th>Age</th>
+                            <td>20 Years Old</td>
+                        </tr>
+                        <tr>
+                            <th>Date of Birth</th>
+                            <td>26 April 2006</td>
+                        </tr>
+                        <tr>
+                            <th>Place of Birth</th>
+                            <td>Hospital Putrajaya, Putrajaya</td>
+                        </tr>
+                        <tr>
+                            <th>Hobbies</th>
+                            <td>Reading Substack articles, listening to podcasts, watching movies, playing chess and Sudoku</td>
+                        </tr>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 2. BAWAH: KIRI FAVOURITE SONGS + ALBUM PETAK & HALF-CD, KANAN ARTICLES -->
+            <section class="media-spread">
+
+                <!-- Kiri: Favourite Songs (Kad Petak + Gambar Album) & CD Besar Separuh -->
+                <div class="vinyl-side-box">
+                    <div class="music-notes-top" aria-hidden="true">
+                        <span class="music-note-symbol">&#9834;</span>
+                        <span class="music-note-symbol">&#9835;</span>
+                        <span class="music-note-symbol">&#9833;</span>
+                    </div>
+
+                    <div class="songs-left-col">
+                        <h2 class="songs-script-heading">favorite songs</h2>
+
+                        <div class="song-note-cards">
+                            <a href="https://open.spotify.com/track/2chbuybiy6aDDBC985tJcP?si=d774fb43f47244f2" target="_blank" class="album-square-card tone-burgundy">
+                                <img src="images/jennie.jpg" alt="Album 01" class="album-thumb">
+                                <div class="album-square-meta">
+                                    <strong>ZEN - JENNIE</strong>
+                                    <span>Artist &bull; On repeat mood.</span>
+                                </div>
+                            </a>
+                            <a href="https://open.spotify.com/track/02HyFYmpzt02VJ8k0CqxKj?si=1caff458e9504d0b" target="_blank" class="album-square-card tone-cream">
+                                <img src="images/adela.jpg" alt="Album 02" class="album-thumb">
+                                <div class="album-square-meta">
+                                    <strong>Aint in LA - ADELA</strong>
+                                    <span>Artist &bull; Late-night track.</span>
+                                </div>
+                            </a>
+                            <a href="https://open.spotify.com/track/70cHKK8bHAfJrOGVnfRG9J?si=44fd459ee7854543" target="_blank" class="album-square-card tone-dark">
+                                <img src="images/adela.jpg" alt="Album 03" class="album-thumb">
+                                <div class="album-square-meta">
+                                    <strong>Nicole Kidman - ADELA</strong>
+                                    <span>Artist &bull; Cozy playlist pick.</span>
+                                </div>
+                            </a>
+                            <a href="https://open.spotify.com/track/6qqrTXSdwiJaq8SO0X2lSe?si=0aa11e518dc645a8" target="_blank" class="album-square-card tone-cream">
+                                <img src="images/ordinary.jpg" alt="Album 04" class="album-thumb">
+                                <div class="album-square-meta">
+                                    <strong>Ordinary - Alex Warren</strong>
+                                    <span>Artist &bull; Soft morning spin.</span>
+                                </div>
+                            </a>
+                            <a href="https://open.spotify.com/track/0oFpuvfX2uwcuIGTMJr2kt?si=ccf9d2c9dc964629" target="_blank" class="album-square-card tone-burgundy">
+                                <img src="images/meovv.jpg" alt="Album 05" class="album-thumb">
+                                <div class="album-square-meta">
+                                    <strong>Hit Em - MEOVV</strong>
+                                    <span>Artist &bull; Study session loop.</span>
+                                </div>
+                            </a>
+                            <a href="https://open.spotify.com/track/7pBzCp7qNLlsH6rzEFkSwN?si=ed925fc59547480a" target="_blank" class="album-square-card tone-cream">
+                                <img src="images/chic.jpg" alt="Album 06" class="album-thumb">
+                                <div class="album-square-meta">
+                                    <strong>FREAKED OUT - Fat Papi, prodshushy</strong>
+                                    <span>Artist &bull; Night drive vibe.</span>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="half-cd-peek" title="Favourite Songs CD">
+                        <img src="images/vinyl.jpg" alt="CD from Pinterest">
+                    </div>
+
+                    <div class="music-notes-bottom" aria-hidden="true">
+                        <span class="music-note-symbol">&#9834;</span>
+                        <span class="music-note-symbol">&#9835;</span>
+                        <span class="music-note-symbol">&#9833;</span>
+                    </div>
+                </div>
+
+                <!-- Kanan: Panel Gelap ARTICLES -->
+                <div class="dark-editorial-panel">
+                    <img src="images/lace burgundy.jpg" alt="" class="pattern-bg">
+
+                    <div class="dark-panel-top">
+                        <div class="stamp-photo-frame">
+                            <img src="images/leo lily.jpg" alt="Articles Frame">
+                        </div>
+
+                        <h2 class="dark-panel-heading">
+                            substack articles
+                            <span class="cream-stars" aria-hidden="true">&#9733;&#9733;&#9733;</span>
+                        </h2>
+                    </div>
+
+                    <div class="dark-articles-block">
+                        <div class="article-clean-links">
+                            <a href="https://nicolevictoriia.substack.com/p/how-to-brainwash-yourself-to-get" target="_blank" class="article-clean-item">
+                                <strong>Brainwash Yourself to Get Everything You Want</strong>
+                                <span>Nicole Victoria &bull; Read on Substack &rarr;</span>
+                            </a>
+                            <a href="https://mercimerci.substack.com/p/the-psychology-of-tahajud" target="_blank" class="article-clean-item">
+                                <strong>The Psychology of Tahajud</strong>
+                                <span>Merci &bull; Read on Substack &rarr;</span>
+                            </a>
+                            <a href="https://lynwritess.substack.com/p/in-life-youll-never-be-ready-for" target="_blank" class="article-clean-item">
+                                <strong>In Life, You'll Never Be Ready For...</strong>
+                                <span>Lyn Writes &bull; Read on Substack &rarr;</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- 3. BAWAH SEKALI: STRIPES + TOP HEADING + TRAY + 6 CLICKABLE ITEMS -->
+            <section class="stripes-tray-section" aria-label="What's in my comfort tray">
+                <h2 class="comfort-tray-heading">
+                    <span class="cutout-word w-whats">whats</span>
+                    <span class="cutout-word w-in">in</span>
+                    <span class="cutout-word w-my">my</span>
+                    <span class="cutout-word w-comfort">comfort</span>
+                    <span class="cutout-word w-tray">tray</span>
+                </h2>
+
+                <div class="tray-stage">
+                    <img src="images/tray.png" alt="" aria-hidden="true" class="tray-custom-img">
+
+                    <div class="tray-inner-scatter">
+                        <button type="button" class="tray-item-btn pos-chess" onclick="openTrayModal('chess')" aria-label="Chess">
+                            <img src="images/chess.png" alt="Chess">
+                        </button>
+
+                        <button type="button" class="tray-item-btn pos-sudoku" onclick="openTrayModal('sudoku')" aria-label="Sudoku">
+                            <img src="images/sudoku.png" alt="Sudoku">
+                        </button>
+
+                        <button type="button" class="tray-item-btn pos-movies" onclick="openTrayModal('movies')" aria-label="Movies">
+                            <img src="images/movies.png" alt="Movies">
+                        </button>
+
+                        <button type="button" class="tray-item-btn pos-matcha" onclick="openTrayModal('drinks')" aria-label="Favourite Drinks">
+                            <img src="images/matcha.png" alt="Matcha">
+                        </button>
+
+                        <button type="button" class="tray-item-btn pos-books" onclick="openTrayModal('books')" aria-label="Books">
+                            <img src="images/books.png" alt="Books">
+                        </button>
+
+                        <button type="button" class="tray-item-btn pos-cookie" onclick="openTrayModal('meals')" aria-label="Favourite Meals">
+                            <img src="images/cookies.png" alt="Cookie">
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <div class="move-to-top-wrap">
+                <a href="#top" class="move-to-top-btn">move to top</a>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Modal Permainan, Buku Favourite, Movies, Meals & Drinks -->
+    <div id="hobbyGameModal" class="game-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="gameModalTitle">
+        <div class="game-modal-box">
+            <div class="game-modal-top">
+                <h3 id="gameModalTitle">Comfort Tray</h3>
+                <button type="button" class="game-close-btn" onclick="closeTrayModal()">Close &times;</button>
+            </div>
+            <div id="gameModalContent"></div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 All Rights Reserved. Created by Tyra | IMD318</p>
+    </footer>
+
+    <script>
+        const modal = document.getElementById('hobbyGameModal');
+        const modalTitle = document.getElementById('gameModalTitle');
+        const modalContent = document.getElementById('gameModalContent');
+
+        const favouriteBooks = [
+            {
+                title: 'As Long as the Lemon Tress Grow',
+                meta: 'Zoulfa Katouh',
+                note: 'A quiet read that stuck with me long after turning the last page.'
+            },
+            {
+                title: 'Just for the Summer',
+                meta: 'Abby Jimenez',
+                note: 'Thoughtful reflections and comforting chapters for slow evenings.'
+            },
+            {
+                title: 'Better Than the Movies',
+                meta: 'Lyn Painter',
+                note: 'Great pacing and memorable lines I love revisiting.'
+            },
+            {
+                title: 'Once Upon a Broken Heart',
+                meta: 'Stephanie Garber',
+                note: 'An easy pick when I want something introspective and calm.'
+            }
+        ];
+
+        const watchedMovies = [
+            {
+                title: 'Good Will Hunting',
+                meta: 'Comfort Watch',
+                note: 'Easy to rewatch whenever I need a cozy, feel-good movie night.'
+            },
+            {
+                title: '10 Things I Hate About You',
+                meta: 'Drama / Romance',
+                note: 'Memorable scenes and soundtrack that stayed in my mind.'
+            },
+            {
+                title: 'The Queens Gambit',
+                meta: 'Late-Night Pick',
+                note: 'Calm pacing and great atmosphere to wind down with.'
+            },
+            {
+                title: 'White Chicks',
+                meta: 'Weekend Watch',
+                note: 'Fun and light watch with friends or on my own.'
+            }
+        ];
+
+        const favouriteMeals = [
+            {
+                title: 'Soft Cookies',
+                meta: 'Sweet Comfort Treat',
+                note: 'Soft-baked cookies with chocolate chips or matcha — always hits the spot.'
+            },
+            {
+                title: 'Char Kuey Teow Kerang',
+                meta: 'Savory Favourite',
+                note: 'A comforting meal I love having after a busy day.'
+            },
+            {
+                title: 'Nasi Goreng Pattaya',
+                meta: 'Cozy Meal',
+                note: 'Simple and satisfying whenever I want something warm.'
+            }
+        ];
+
+        const favouriteDrinks = [
+            {
+                title: 'Iced Matcha Latte',
+                meta: 'Go-To Drink',
+                note: 'Earthy, creamy matcha that makes study or chill time feel extra cozy.'
+            },
+            {
+                title: 'Iced Ube Tiramisu Cafe Latté',
+                meta: 'Afternoon Pick',
+                note: 'Refreshing drink to pair with reading or movie nights.'
+            },
+            {
+                title: 'Da Hong Pao Milk Tea',
+                meta: 'Warm Sip',
+                note: 'Soothing drink for quiet mornings or rainy evenings.'
+            }
+        ];
+
+        function openTrayModal(type) {
+            modal.classList.add('open');
+            if (type === 'chess') {
+                modalTitle.innerText = 'Chess — Two-Player Board';
+                initChess();
+            } else if (type === 'sudoku') {
+                modalTitle.innerText = 'Sudoku — 4x4 Mini Puzzle';
+                initSudoku();
+            } else if (type === 'books') {
+                modalTitle.innerText = 'Favourite Books';
+                renderEntryList(favouriteBooks);
+            } else if (type === 'movies') {
+                modalTitle.innerText = 'Movies I Watched';
+                renderEntryList(watchedMovies);
+            } else if (type === 'meals') {
+                modalTitle.innerText = 'Favourite Meals';
+                renderEntryList(favouriteMeals);
+            } else {
+                modalTitle.innerText = 'Favourite Drinks';
+                renderEntryList(favouriteDrinks);
+            }
+        }
+
+        function closeTrayModal() {
+            modal.classList.remove('open');
+        }
+
+        modal.addEventListener('click', function (e) {
+            if (e.target === modal) closeTrayModal();
+        });
+
+        function renderEntryList(entries) {
+            const itemsHtml = entries.map(item => `
+                <div class="modal-entry-card">
+                    <strong>${item.title}</strong>
+                    <span class="entry-meta">${item.meta}</span>
+                    <p>${item.note}</p>
+                </div>
+            `).join('');
+
+            modalContent.innerHTML = `
+                <div class="modal-entries-list">
+                    ${itemsHtml}
+                </div>
+            `;
+        }
+
+        const initialChess = [
+            ['♜', '♞', '♝', '♛', '♚', '♝', '♞', '♜'],
+            ['♟', '♟', '♟', '♟', '♟', '♟', '♟', '♟'],
+            ['', '', '', '', '', '', '', ''],
+            ['', '', '', '', '', '', '', ''],
+            ['', '', '', '', '', '', '', ''],
+            ['', '', '', '', '', '', '', ''],
+            ['♙', '♙', '♙', '♙', '♙', '♙', '♙', '♙'],
+            ['♖', '♘', '♗', '♕', '♔', '♗', '♘', '♖']
+        ];
+        const whitePieces = new Set(['♖', '♘', '♗', '♕', '♔', '♙']);
+        const blackPieces = new Set(['♜', '♞', '♝', '♛', '♚', '♟']);
+
+        let chessBoard = [];
+        let chessTurn = 'white';
+        let selectedSquare = null;
+
+        function initChess() {
+            chessBoard = initialChess.map(row => [...row]);
+            chessTurn = 'white';
+            selectedSquare = null;
+            renderChess();
+        }
+
+        function renderChess() {
+            modalContent.innerHTML = `
+                <div class="game-status-bar">
+                    <span id="chessTurnLabel">Turn: White (♙)</span>
+                    <button type="button" class="game-action-btn" onclick="initChess()">Reset Board</button>
+                </div>
+                <div class="chess-board" id="chessBoardGrid"></div>
+                <div class="game-msg" id="chessMsg">Click a piece, then click its destination square.</div>
+            `;
+            const boardEl = document.getElementById('chessBoardGrid');
+            for (let r = 0; r < 8; r++) {
+                for (let c = 0; c < 8; c++) {
+                    const sq = document.createElement('div');
+                    sq.className = `chess-square ${(r + c) % 2 === 0 ? 'light' : 'dark'}`;
+                    if (selectedSquare && selectedSquare.r === r && selectedSquare.c === c) {
+                        sq.classList.add('selected');
+                    }
+                    sq.textContent = chessBoard[r][c];
+                    sq.addEventListener('click', () => handleChessClick(r, c));
+                    boardEl.appendChild(sq);
+                }
+            }
+        }
+
+        function handleChessClick(r, c) {
+            const piece = chessBoard[r][c];
+            const msgEl = document.getElementById('chessMsg');
+            const isOwn = chessTurn === 'white' ? whitePieces.has(piece) : blackPieces.has(piece);
+
+            if (!selectedSquare) {
+                if (!piece) {
+                    msgEl.textContent = 'Select a piece first.';
+                    return;
+                }
+                if (!isOwn) {
+                    msgEl.textContent = `It is ${chessTurn.toUpperCase()}'s turn.`;
+                    return;
+                }
+                selectedSquare = { r, c };
+                renderChess();
+                return;
+            }
+
+            if (selectedSquare.r === r && selectedSquare.c === c) {
+                selectedSquare = null;
+                renderChess();
+                return;
+            }
+
+            if (isOwn) {
+                selectedSquare = { r, c };
+                renderChess();
+                return;
+            }
+
+            const movingPiece = chessBoard[selectedSquare.r][selectedSquare.c];
+            chessBoard[r][c] = movingPiece;
+            chessBoard[selectedSquare.r][selectedSquare.c] = '';
+            selectedSquare = null;
+            chessTurn = chessTurn === 'white' ? 'black' : 'white';
+            renderChess();
+            document.getElementById('chessMsg').textContent = `Moved ${movingPiece}. Now ${chessTurn}'s turn.`;
+        }
+
+        const puzzleGiven = [
+            1, 0, 3, 0,
+            0, 4, 0, 2,
+            2, 0, 4, 0,
+            0, 3, 0, 1
+        ];
+        const puzzleSolution = [
+            1, 2, 3, 4,
+            3, 4, 1, 2,
+            2, 1, 4, 3,
+            4, 3, 2, 1
+        ];
+
+        function initSudoku() {
+            modalContent.innerHTML = `
+                <div class="game-status-bar">
+                    <span>Fill each row, column &amp; 2x2 box with 1–4</span>
+                    <div>
+                        <button type="button" class="game-action-btn" onclick="checkSudoku()">Check</button>
+                        <button type="button" class="game-action-btn" onclick="initSudoku()">Clear</button>
+                    </div>
+                </div>
+                <div class="sudoku-grid" id="sudokuBoardGrid"></div>
+                <div class="game-msg" id="sudokuMsg">Type numbers 1 to 4 in empty boxes.</div>
+            `;
+            const gridEl = document.getElementById('sudokuBoardGrid');
+            puzzleGiven.forEach((val, idx) => {
+                const input = document.createElement('input');
+                input.type = 'text';
+                input.maxLength = 1;
+                input.className = 'sudoku-cell';
+                input.dataset.index = idx;
+                if (val !== 0) {
+                    input.value = val;
+                    input.readOnly = true;
+                } else {
+                    input.addEventListener('input', () => {
+                        input.value = input.value.replace(/[^1-4]/g, '');
+                    });
+                }
+                gridEl.appendChild(input);
+            });
+        }
+
+        function checkSudoku() {
+            const inputs = document.querySelectorAll('#sudokuBoardGrid .sudoku-cell');
+            const msgEl = document.getElementById('sudokuMsg');
+            let allFilled = true;
+            let allCorrect = true;
+
+            inputs.forEach(inp => {
+                const idx = Number(inp.dataset.index);
+                const num = Number(inp.value);
+                if (!num) {
+                    allFilled = false;
+                } else if (num !== puzzleSolution[idx]) {
+                    allCorrect = false;
+                }
+            });
+
+            if (!allFilled) {
+                msgEl.textContent = 'Please fill all empty boxes with 1–4 first.';
+            } else if (allCorrect) {
+                msgEl.textContent = 'Congratulations! Sudoku solved correctly!';
+            } else {
+                msgEl.textContent = 'Some numbers do not match yet — try again!';
+            }
+        }
+    </script>
+
+</body>
+</html>

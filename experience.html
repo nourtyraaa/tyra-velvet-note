@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experience - Nur Athirah | IMD318</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* ==========================================
+           CLEAN BOLD GEORGIA ITALIC LOWERCASE HEADER TITLE ("my experiences 📁")
+           ========================================== */
+        .clean-exp-heading {
+            font-family: 'Georgia', 'Times New Roman', serif !important;
+            font-style: italic !important;
+            font-weight: 700 !important;
+            text-transform: lowercase !important;
+            letter-spacing: 0.02em;
+            line-height: 1.15;
+            padding: 6px 10px 4px;
+        }
+
+        .exp-title-folder {
+            font-style: normal;
+            margin-left: 6px;
+        }
+
+        /* ==========================================
+           EXPERIENCE — CENTER FOLDER + TOP-LEFT SQUARE GIF + ARCHIVE LOWERED + CLEAN CREAM HEARTS
+           ========================================== */
+        .exp-scrapbook-board {
+            position: relative;
+            background: radial-gradient(circle at 50% 50%, #7A141A 0%, #4A0D12 60%, #24090B 100%);
+            border: 1.5px solid var(--oat-border);
+            padding: 32px 22px 42px;
+            box-shadow: 0 12px 26px rgba(36, 9, 11, 0.24);
+            overflow: hidden;
+        }
+
+        /* ---------- ARENA KELILING FOLDER DI TENGAH ---------- */
+        .exp-orbit-arena {
+            position: relative;
+            min-height: 310px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: min-height 0.45s ease;
+        }
+
+        .exp-scrapbook-board.is-open .exp-orbit-arena {
+            min-height: 840px;
+        }
+
+        /* ---------- 3 BENTUK LOVE BERWARNA CREAM (DIJARAKKAN DARI FOLDER) ---------- */
+        .exp-cream-heart {
+            position: absolute;
+            z-index: 4;
+            color: #F5EBD6;
+            font-size: 2.3rem;
+            line-height: 1;
+            text-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+            pointer-events: none;
+            transition: opacity 0.35s ease, transform 0.4s ease;
+        }
+
+        .exp-heart-1 {
+            top: 18%;
+            left: 18%;
+            transform: translate(-50%, -50%) rotate(-14deg);
+            font-size: 2.4rem;
+        }
+
+        .exp-heart-2 {
+            top: 52%;
+            left: 10%;
+            transform: translate(-50%, -50%) rotate(10deg);
+            font-size: 1.8rem;
+        }
+
+        .exp-heart-3 {
+            top: 78%;
+            left: 16%;
+            transform: translate(-50%, -50%) rotate(-8deg);
+            font-size: 2.05rem;
+        }
+
+        .exp-scrapbook-board.is-open .exp-cream-heart {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.6);
+        }
+
+        /* ---------- GIF PETAK DI KIRI ATAS (KELUAR BILA FOLDER DITEKAN) ---------- */
+        .exp-square-gif-box {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            z-index: 6;
+            width: 106px;
+            height: 106px;
+            background-color: #FAF7F0;
+            border: 2px solid var(--oat-border);
+            border-radius: 8px;
+            padding: 5px;
+            box-shadow: 0 10px 22px rgba(0, 0, 0, 0.42);
+            opacity: 0;
+            pointer-events: none;
+            transform: translate(-50%, -50%) scale(0.55);
+            transition:
+                top 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                left 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.35s ease;
+        }
+
+        .exp-scrapbook-board.is-open .exp-square-gif-box {
+            top: 13%;
+            left: 14%;
+            opacity: 1;
+            transform: translate(-50%, -50%) rotate(-3deg) scale(1);
+        }
+
+        .exp-square-gif-box img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 5px;
+            border: none !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+
+        /* SVG Tali Biasa Padu / Melengkung Santai (Dikira Tepat oleh JS) */
+        .exp-strings-svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.35s ease 0.2s;
+        }
+
+        .exp-scrapbook-board.is-open .exp-strings-svg {
+            opacity: 1;
+        }
+
+        .exp-string-line {
+            stroke: rgba(245, 236, 218, 0.78);
+            stroke-width: 1.7;
+            stroke-linecap: round;
+            fill: none;
+        }
+
+        /* Folder betul-betul di tengah arena */
+        .exp-folder-trigger {
+            position: relative;
+            z-index: 10;
+            cursor: pointer;
+            background: transparent !important;
+            border: none !important;
+            padding: 0 !important;
+            text-transform: none !important;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: transform 0.3s ease;
+        }
+
+        .exp-folder-trigger:hover {
+            transform: translateY(-4px) scale(1.02);
+            background: transparent !important;
+        }
+
+        .exp-folder-tab {
+            align-self: flex-start;
+            margin-left: 14px;
+            background-color: #E2C8A8;
+            color: var(--blood-deep);
+            border: 1.5px solid var(--espresso-dark);
+            border-bottom: none;
+            border-top-left-radius: 8px;
+            border-top-right-radius: 8px;
+            padding: 4px 16px;
+            font-family: 'Georgia', serif;
+            font-style: italic;
+            font-size: 0.8rem;
+            box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.28);
+        }
+
+        .exp-folder-body {
+            width: 210px;
+            min-height: 124px;
+            background-color: #F2E4CE;
+            background-image: linear-gradient(160deg, rgba(255, 253, 248, 0.55), rgba(186, 154, 116, 0.25));
+            border: 2px solid var(--espresso-dark);
+            border-radius: 4px 10px 10px 10px;
+            padding: 14px 14px;
+            box-shadow: 0 14px 28px rgba(0, 0, 0, 0.48);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--blood-main);
+        }
+
+        .exp-folder-title {
+            margin: 0 0 4px;
+            padding: 0;
+            border: none !important;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            font-style: italic;
+            font-size: 1.8rem;
+            line-height: 1.1;
+            color: var(--blood-accent) !important;
+        }
+
+        .exp-folder-hint {
+            margin: 0;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-size: 0.68rem;
+            letter-spacing: 0.3px;
+            color: var(--ink-muted);
+        }
+
+        /* ---------- ITEM YANG KELUAR MENGELILINGI FOLDER ---------- */
+        .exp-orbit-item {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            z-index: 6;
+            opacity: 0;
+            pointer-events: none;
+            transform: translate(-50%, -50%) scale(0.55);
+            transition:
+                top 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                left 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.35s ease,
+                box-shadow 0.25s ease;
+        }
+
+        /* 1. Kiri Tengah: Sticky Note (Part Time) */
+        .exp-scrapbook-board.is-open .orbit-part-time {
+            top: 43%;
+            left: 15%;
+            opacity: 1;
+            pointer-events: auto;
+            transform: translate(-50%, -50%) rotate(-3deg) scale(1);
+        }
+
+        /* 2. Bawah Kiri-Tengah: Sticky Note (ENT300 Perniagaan & Inovasi) */
+        .exp-scrapbook-board.is-open .orbit-ent300 {
+            top: 84%;
+            left: 26%;
+            opacity: 1;
+            pointer-events: auto;
+            transform: translate(-50%, -50%) rotate(-2deg) scale(1);
+        }
+
+        /* 3. Bawah Tengah-Kanan: Torn Note (AJK Pendaftaran Program) */
+        .exp-scrapbook-board.is-open .orbit-pendaftaran {
+            top: 88%;
+            left: 56%;
+            opacity: 1;
+            pointer-events: auto;
+            transform: translate(-50%, -50%) rotate(1deg) scale(1);
+        }
+
+        /* 4. Atas Tengah: Polaroid Frame (Kayak Sem 3 - Kesatria Kembara) */
+        .exp-scrapbook-board.is-open .orbit-kayak {
+            top: 14%;
+            left: 50%;
+            opacity: 1;
+            pointer-events: auto;
+            transform: translate(-50%, -50%) rotate(1.5deg) scale(1);
+        }
+
+        /* 5. Atas Kanan: Polaroid Frame (Internship) */
+        .exp-scrapbook-board.is-open .orbit-intern {
+            top: 14%;
+            left: 85%;
+            opacity: 1;
+            pointer-events: auto;
+            transform: translate(-50%, -50%) rotate(2.5deg) scale(1);
+        }
+
+        /* 6. Kanan Bawah: Stamp Frame (Archive) */
+        .exp-scrapbook-board.is-open .orbit-arkib {
+            top: 66%;
+            left: 86%;
+            opacity: 1;
+            pointer-events: auto;
+            transform: translate(-50%, -50%) rotate(-2deg) scale(1);
+        }
+
+        /* ---------- GAYA SETIAP ITEM SCRAPBOOK (SAIZ KOMPAK) ---------- */
+        .scrap-sticky-note {
+            position: relative;
+            width: 162px;
+            background-color: #F6E7B8;
+            color: var(--ink-dark);
+            border: 1px solid #C9B27C;
+            padding: 11px 10px 10px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.42);
+            text-align: left;
+        }
+
+        .scrap-sticky-note::before {
+            content: "";
+            position: absolute;
+            top: -6px;
+            left: 50%;
+            transform: translateX(-50%) rotate(2deg);
+            width: 44px;
+            height: 11px;
+            background-color: rgba(239, 234, 226, 0.75);
+            border: 1px solid rgba(78, 49, 30, 0.22);
+        }
+
+        .scrap-polaroid-frame {
+            width: 162px;
+            background-color: #FAF7F0;
+            border: 1px solid #D5C9B8;
+            padding: 6px 6px 9px;
+            cursor: pointer;
+            box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45);
+            text-align: center;
+        }
+
+        .scrap-polaroid-frame img {
+            width: 100%;
+            height: 70px;
+            object-fit: cover;
+            border: 1px solid rgba(36, 9, 11, 0.12);
+            margin-bottom: 5px;
+        }
+
+        .scrap-torn-note {
+            width: 164px;
+            background-color: #FAF7F0;
+            color: var(--ink-dark);
+            border-left: 4px solid var(--blood-accent);
+            border-top: 1px solid var(--oat-border);
+            border-right: 1px solid var(--oat-border);
+            border-bottom: 1px solid var(--oat-border);
+            padding: 9px 10px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.42);
+            text-align: left;
+        }
+
+        .scrap-stamp-card {
+            width: 158px;
+            background-color: #EFE8DC;
+            color: var(--ink-dark);
+            border: 2px dashed var(--blood-main);
+            padding: 7px 8px 9px;
+            cursor: pointer;
+            box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45);
+            text-align: center;
+        }
+
+        .scrap-stamp-card img {
+            width: 100%;
+            height: 66px;
+            object-fit: cover;
+            border: 1px solid var(--oat-border);
+            margin-bottom: 5px;
+        }
+
+        .scrap-item-title {
+            margin: 0 0 2px;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            font-style: italic;
+            font-size: 0.86rem;
+            color: var(--blood-accent);
+        }
+
+        .scrap-item-sub {
+            margin: 0 0 4px;
+            font-size: 0.67rem;
+            line-height: 1.24;
+            color: var(--ink-muted);
+        }
+
+        .scrap-item-go {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-size: 0.62rem;
+            font-weight: bold;
+            color: var(--blood-main);
+        }
+
+        /* ---------- BAHAGIAN BAWAH: WALLPAPER PENUH DI BELAKANG KOTAK-KOTAK ---------- */
+        .exp-cards-wrapper {
+            position: relative;
+            margin-top: 38px;
+            padding: 28px 20px;
+            border-top: 1.5px dashed rgba(239, 234, 226, 0.35);
+            border-radius: 18px;
+            overflow: hidden;
+            background-color: #2B0B0E;
+        }
+
+        .exp-cards-bg-img {
+            position: absolute !important;
+            top: 0 !important;
+            left: 0 !important;
+            width: 100% !important;
+            height: 100% !important;
+            min-width: 100% !important;
+            min-height: 100% !important;
+            max-width: none !important;
+            max-height: none !important;
+            object-fit: cover !important;
+            object-position: center !important;
+            border: none !important;
+            border-radius: 0 !important;
+            box-shadow: none !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .exp-cards-section {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .exp-rounded-card {
+            flex: 0 1 275px;
+            max-width: 310px;
+            width: 100%;
+            background-color: var(--oat-ivory);
+            border: 1.5px solid var(--blood-main);
+            border-radius: 16px;
+            padding: 14px 14px 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            text-align: center;
+            color: var(--ink-dark);
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28);
+            scroll-margin-top: 24px;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+
+        .exp-rounded-card.is-highlighted {
+            border-color: var(--blood-accent);
+            box-shadow: 0 0 0 3px rgba(239, 234, 226, 0.88), 0 14px 28px rgba(0, 0, 0, 0.45);
+            transform: translateY(-4px);
+        }
+
+        .exp-card-photo-wrap {
+            width: 100%;
+            height: 165px;
+            border-radius: 11px;
+            overflow: hidden;
+            border: 1px solid var(--oat-border);
+            background-color: var(--oat-sheet);
+            margin-bottom: 12px;
+        }
+
+        .exp-card-photo-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border: none;
+        }
+
+        .exp-card-heading {
+            margin: 0 0 6px !important;
+            padding: 0 !important;
+            border: none !important;
+            font-family: 'Helvetica Neue', Arial, sans-serif !important;
+            font-size: 0.82rem !important;
+            font-weight: 700 !important;
+            letter-spacing: 0.08em !important;
+            text-transform: uppercase;
+            color: var(--blood-main) !important;
+        }
+
+        .exp-card-role {
+            margin: 0 0 8px;
+            font-family: 'Georgia', serif;
+            font-size: 0.88rem;
+            font-weight: bold;
+            color: var(--ink-dark);
+        }
+
+        .exp-card-explanation {
+            margin: 0 0 14px;
+            font-family: 'Georgia', serif;
+            font-size: 0.82rem;
+            line-height: 1.48;
+            color: var(--ink-muted);
+        }
+
+        .exp-card-pill {
+            align-self: center;
+            padding: 6px 16px;
+            background-color: var(--oat-sheet);
+            border: 1.2px solid var(--blood-main);
+            border-radius: 999px;
+            font-family: 'Georgia', serif;
+            font-style: italic;
+            font-size: 0.76rem;
+            color: var(--blood-main);
+        }
+
+        @media (max-width: 900px) {
+            .exp-cream-heart {
+                display: none;
+            }
+
+            .exp-strings-svg {
+                display: none;
+            }
+
+            .exp-square-gif-box {
+                position: static;
+                transform: none !important;
+                margin: 0 auto 12px;
+                width: 106px;
+                height: 106px;
+                display: none;
+            }
+
+            .exp-scrapbook-board.is-open .exp-square-gif-box {
+                display: block;
+                opacity: 1;
+            }
+
+            .exp-scrapbook-board.is-open .exp-orbit-arena {
+                min-height: 0;
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+                gap: 16px;
+                justify-items: center;
+            }
+
+            .exp-scrapbook-board.is-open .exp-folder-trigger {
+                grid-column: 1 / -1;
+            }
+
+            .exp-scrapbook-board.is-open .exp-orbit-item {
+                position: static;
+                transform: none !important;
+                opacity: 1;
+                pointer-events: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="binder-header">
+        <div class="binder-title-wrap">
+            <p class="binder-kicker">work &amp; records journey</p>
+            <h1 class="binder-heading clean-exp-heading">my experiences <span class="exp-title-folder" aria-hidden="true">&#128193;</span></h1>
+        </div>
+        <nav class="binder-tabs" aria-label="Portfolio Divider Tabs">
+            <a href="index.html" class="binder-tab">homepage</a>
+            <a href="biodata.html" class="binder-tab">biodata</a>
+            <a href="experience.html" class="binder-tab active">experience</a>
+            <a href="education.html" class="binder-tab">education</a>
+            <a href="family.html" class="binder-tab">family</a>
+            <a href="gallery.html" class="binder-tab">gallery</a>
+            <a href="contact.html" class="binder-tab">contact</a>
+        </nav>
+    </header>
+
+    <main class="binder-main">
+
+        <section id="expScrapbookBoard" class="exp-scrapbook-board" aria-label="Experience Center Folder and Orbiting Scrapbook Items">
+
+            <div class="exp-orbit-arena" id="expOrbitArena">
+
+                <!-- 3 BENTUK LOVE BERWARNA CREAM DI BAHAGIAN KOSONG -->
+                <span class="exp-cream-heart exp-heart-1" aria-hidden="true">&hearts;</span>
+                <span class="exp-cream-heart exp-heart-2" aria-hidden="true">&hearts;</span>
+                <span class="exp-cream-heart exp-heart-3" aria-hidden="true">&hearts;</span>
+
+                <!-- GIF PETAK DI KIRI ATAS (KELUAR BILA FOLDER DITEKAN & BERSAMBUNG BENANG) -->
+                <div id="expSquareGif" class="exp-square-gif-box" aria-label="Top left square GIF">
+                    <img src="images/gif.gif" alt="Square animation GIF">
+                </div>
+
+                <!-- TALI BENANG MELENGKUNG SANTAI (PADU) DIKIRA TEPAT OLEH JS -->
+                <svg class="exp-strings-svg" id="expStringsSvg" aria-hidden="true">
+                    <path class="exp-string-line" data-target="expSquareGif"></path>
+                    <path class="exp-string-line" data-target="item-part-time"></path>
+                    <path class="exp-string-line" data-target="item-ent300"></path>
+                    <path class="exp-string-line" data-target="item-pendaftaran"></path>
+                    <path class="exp-string-line" data-target="item-kayak"></path>
+                    <path class="exp-string-line" data-target="item-intern"></path>
+                    <path class="exp-string-line" data-target="item-arkib"></path>
+                </svg>
+
+                <!-- FOLDER DI TENGAH -->
+                <button
+                    type="button"
+                    class="exp-folder-trigger"
+                    id="expFolderBtn"
+                    onclick="toggleExperienceFolder()"
+                    aria-expanded="false"
+                >
+                    <span class="exp-folder-tab">archive folder</span>
+                    <div class="exp-folder-body">
+                        <h2 class="exp-folder-title">experience</h2>
+                        <p class="exp-folder-hint">click folder to reveal items around it</p>
+                    </div>
+                </button>
+
+                <!-- 1. KIRI TENGAH: STICKY NOTE (Part Time) -->
+                <div id="item-part-time" class="exp-orbit-item orbit-part-time scrap-sticky-note" onclick="jumpToExperienceCard('card-part-time')">
+                    <h3 class="scrap-item-title">Part Time</h3>
+                    <p class="scrap-item-sub">Retail role at Parkson Alamanda.</p>
+                    <span class="scrap-item-go">go to section &darr;</span>
+                </div>
+
+                <!-- 2. BAWAH KIRI-TENGAH: STICKY NOTE (ENT300 Perniagaan & Inovasi) -->
+                <div id="item-ent300" class="exp-orbit-item orbit-ent300 scrap-sticky-note" onclick="jumpToExperienceCard('card-ent300')">
+                    <h3 class="scrap-item-title">ENT300</h3>
+                    <p class="scrap-item-sub">Business &amp; innovation project.</p>
+                    <span class="scrap-item-go">go to section &darr;</span>
+                </div>
+
+                <!-- 3. BAWAH TENGAH-KANAN: TORN NOTE (AJK Pendaftaran Program) -->
+                <div id="item-pendaftaran" class="exp-orbit-item orbit-pendaftaran scrap-torn-note" onclick="jumpToExperienceCard('card-pendaftaran')">
+                    <h3 class="scrap-item-title">AJK Pendaftaran</h3>
+                    <p class="scrap-item-sub">Karnival Kempen Internet Selamat 2026.</p>
+                    <span class="scrap-item-go">go to section &darr;</span>
+                </div>
+
+                <!-- 4. ATAS TENGAH: POLAROID FRAME (Kayak Sem 3 - Kesatria Kembara) -->
+                <div id="item-kayak" class="exp-orbit-item orbit-kayak scrap-polaroid-frame" onclick="jumpToExperienceCard('card-kayak')">
+                    <img src="images/kayak.jpeg" alt="Kayak Kesatria Kembara Sem 3" onerror="this.style.opacity='0.35'">
+                    <h3 class="scrap-item-title">Kayak Sem 3</h3>
+                    <p class="scrap-item-sub">Kesatria Kembara expedition.</p>
+                    <span class="scrap-item-go">go to section &darr;</span>
+                </div>
+
+                <!-- 5. ATAS KANAN: POLAROID FRAME (Internship) -->
+                <div id="item-intern" class="exp-orbit-item orbit-intern scrap-polaroid-frame" onclick="jumpToExperienceCard('card-intern')">
+                    <img src="images/kkm hq.jpg" alt="Internship Polaroid" onerror="this.style.opacity='0.35'">
+                    <h3 class="scrap-item-title">Internship</h3>
+                    <p class="scrap-item-sub">Ministry of Health Malaysia HQ.</p>
+                    <span class="scrap-item-go">go to section &darr;</span>
+                </div>
+
+                <!-- 6. KANAN BAWAH: STAMP FRAME (Archive) -->
+                <div id="item-arkib" class="exp-orbit-item orbit-arkib scrap-stamp-card" onclick="jumpToExperienceCard('card-arkib')">
+                    <img src="images/arkib me.jpeg" alt="Archive Stamp Photo" onerror="this.style.opacity='0.35'">
+                    <h3 class="scrap-item-title">Archive</h3>
+                    <p class="scrap-item-sub">National Archives of Malaysia shoot.</p>
+                    <span class="scrap-item-go">go to section &darr;</span>
+                </div>
+
+            </div>
+
+            <!-- BAHAGIAN BAWAH: WALLPAPER PENUH DI BELAKANG KOTAK-KOTAK -->
+            <div class="exp-cards-wrapper">
+                <!-- Tukar src di bawah ikut nama fail wallpaper sebenar dalam folder images/ -->
+                <img src="images/cow.png" alt="" class="exp-cards-bg-img">
+
+                <div class="exp-cards-section" aria-label="Experience Cards with Photo Top and Explanation Bottom">
+
+                    <article id="card-part-time" class="exp-rounded-card">
+                        <div>
+                            <div class="exp-card-photo-wrap">
+                                <img src="images/alamanda.jpg" alt="Part Time Experience" onerror="this.style.opacity='0.35'">
+                            </div>
+                            <h3 class="exp-card-heading">PART TIME</h3>
+                            <p class="exp-card-role">Retail Associate &bull; Parkson Alamanda</p>
+                            <p class="exp-card-explanation">
+                                Worked part-time at Parkson Alamanda in retail, assisting shoppers on the floor, organizing merchandise displays, and supporting smooth daily store operations.
+                            </p>
+                        </div>
+                        <span class="exp-card-pill">Work Experience</span>
+                    </article>
+
+                    <article id="card-intern" class="exp-rounded-card">
+                        <div>
+                            <div class="exp-card-photo-wrap">
+                                <img src="images/kkm hq.jpg" alt="Internship Experience" onerror="this.style.opacity='0.35'">
+                            </div>
+                            <h3 class="exp-card-heading">INTERNSHIP</h3>
+                            <p class="exp-card-role">Industrial Trainee &bull; Ministry of Health Malaysia (HQ)</p>
+                            <p class="exp-card-explanation">
+                                Completed my internship at the Ministry of Health Malaysia Headquarters (HQ), gaining hands-on experience in records management, filing, and office administration.
+                            </p>
+                        </div>
+                        <span class="exp-card-pill">Training</span>
+                    </article>
+
+                    <article id="card-pendaftaran" class="exp-rounded-card">
+                        <div>
+                            <div class="exp-card-photo-wrap">
+                                <img src="images/ajk pendaftaran.jpeg" alt="AJK Pendaftaran Program" onerror="this.style.opacity='0.35'">
+                            </div>
+                            <h3 class="exp-card-heading">AJK PENDAFTARAN</h3>
+                            <p class="exp-card-role">Registration Committee &bull; Karnival Kempen Internet Selamat 2026</p>
+                            <p class="exp-card-explanation">
+                                Handled the registration desk for Karnival Kempen Internet Selamat 2026, managing participant check-ins, attendance records, and smooth flow at the venue.
+                            </p>
+                        </div>
+                        <span class="exp-card-pill">Program Committee</span>
+                    </article>
+
+                    <article id="card-arkib" class="exp-rounded-card">
+                        <div>
+                            <div class="exp-card-photo-wrap">
+                                <img src="images/arkib me.jpeg" alt="Archive Experience" onerror="this.style.opacity='0.35'">
+                            </div>
+                            <h3 class="exp-card-heading">ARCHIVE</h3>
+                            <p class="exp-card-role">National Archives of Malaysia &bull; Assignment Shoot</p>
+                            <p class="exp-card-explanation">
+                                Visited the National Archives of Malaysia for a video shooting assignment, capturing archival spaces and learning how historical records are preserved and managed.
+                            </p>
+                        </div>
+                        <span class="exp-card-pill">Archive Journey</span>
+                    </article>
+
+                    <article id="card-ent300" class="exp-rounded-card">
+                        <div>
+                            <div class="exp-card-photo-wrap">
+                                <img src="images/ent300.jpeg" alt="ENT300 Perniagaan dan Inovasi" onerror="this.style.opacity='0.35'">
+                            </div>
+                            <h3 class="exp-card-heading">ENT300 PROJECT</h3>
+                            <p class="exp-card-role">Business &amp; Innovation Project</p>
+                            <p class="exp-card-explanation">
+                                Handled a business and innovation project under ENT300, covering idea pitching, team coordination, planning, and execution.
+                            </p>
+                        </div>
+                        <span class="exp-card-pill">Business &amp; Innovation</span>
+                    </article>
+
+                    <article id="card-kayak" class="exp-rounded-card">
+                        <div>
+                            <div class="exp-card-photo-wrap">
+                                <img src="images/kayak.jpeg" alt="Kayak Kesatria Kembara Sem 3" onerror="this.style.opacity='0.35'">
+                            </div>
+                            <h3 class="exp-card-heading">KAYAK &bull; SEM 3</h3>
+                            <p class="exp-card-role">Kesatria Kembara</p>
+                            <p class="exp-card-explanation">
+                                Joined a kayaking activity in Semester 3 with Kesatria Kembara, building endurance, safety awareness, and strong teamwork on water.
+                            </p>
+                        </div>
+                        <span class="exp-card-pill">Kesatria Kembara</span>
+                    </article>
+
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Nur Athirah binti Yusof. All Rights Reserved. Created by Tyra | IMD318</p>
+    </footer>
+
+    <script>
+        const boardEl = document.getElementById('expScrapbookBoard');
+        const arenaEl = document.getElementById('expOrbitArena');
+        const folderBtn = document.getElementById('expFolderBtn');
+        const stringsSvg = document.getElementById('expStringsSvg');
+
+        function updateConnectionStrings() {
+            if (!boardEl.classList.contains('is-open') || !arenaEl || !folderBtn || !stringsSvg) return;
+
+            const arenaRect = arenaEl.getBoundingClientRect();
+            const folderRect = folderBtn.getBoundingClientRect();
+
+            stringsSvg.setAttribute('viewBox', `0 0 ${arenaRect.width} ${arenaRect.height}`);
+
+            const startX = folderRect.left - arenaRect.left + folderRect.width / 2;
+            const startY = folderRect.top - arenaRect.top + folderRect.height / 2;
+
+            stringsSvg.querySelectorAll('.exp-string-line').forEach(path => {
+                const targetId = path.getAttribute('data-target');
+                const targetEl = document.getElementById(targetId);
+                if (!targetEl) return;
+
+                const targetRect = targetEl.getBoundingClientRect();
+                const endX = targetRect.left - arenaRect.left + targetRect.width / 2;
+                const endY = targetRect.top - arenaRect.top + targetRect.height / 2;
+
+                const midX = (startX + endX) / 2;
+                const midY = (startY + endY) / 2 + 24;
+
+                path.setAttribute('d', `M ${startX.toFixed(1)},${startY.toFixed(1)} Q ${midX.toFixed(1)},${midY.toFixed(1)} ${endX.toFixed(1)},${endY.toFixed(1)}`);
+            });
+        }
+
+        function toggleExperienceFolder() {
+            const opened = boardEl.classList.toggle('is-open');
+            if (folderBtn) {
+                folderBtn.setAttribute('aria-expanded', opened ? 'true' : 'false');
+            }
+            if (opened) {
+                setTimeout(updateConnectionStrings, 580);
+            }
+        }
+
+        function jumpToExperienceCard(cardId) {
+            boardEl.classList.add('is-open');
+            if (folderBtn) {
+                folderBtn.setAttribute('aria-expanded', 'true');
+            }
+            updateConnectionStrings();
+
+            const target = document.getElementById(cardId);
+            if (!target) return;
+
+            document.querySelectorAll('.exp-rounded-card').forEach(card => {
+                card.classList.remove('is-highlighted');
+            });
+
+            target.classList.add('is-highlighted');
+            target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        window.addEventListener('resize', () => {
+            if (boardEl.classList.contains('is-open')) {
+                updateConnectionStrings();
+            }
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Greetings Everyone - Nur Athirah | IMD318</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500..800;1,6..96,500..700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+    <style>
+        /* ==========================================
+           CHIC DRAPED CURTAIN + LARGE SILVER CONFETTI & PETALS
+           ========================================== */
+        .curtain-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 2100;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        /* Valance / kedutan atas langsir */
+        .curtain-top-valance {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 64px;
+            z-index: 4;
+            background:
+                repeating-linear-gradient(
+                    90deg,
+                    rgba(255, 248, 238, 0.14) 0px,
+                    rgba(25, 1, 3, 0.52) 16px,
+                    rgba(130, 12, 22, 0.32) 30px,
+                    rgba(20, 1, 3, 0.52) 44px
+                ),
+                linear-gradient(180deg, #740913 0%, #48040A 100%);
+            border-bottom: 2px solid rgba(226, 231, 238, 0.45);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+            clip-path: polygon(
+                0% 0%, 100% 0%, 100% 72%,
+                95% 100%, 90% 72%, 85% 100%, 80% 72%, 75% 100%,
+                70% 72%, 65% 100%, 60% 72%, 55% 100%, 50% 72%,
+                45% 100%, 40% 72%, 35% 100%, 30% 72%, 25% 100%,
+                20% 72%, 15% 100%, 10% 72%, 5% 100%, 0% 72%
+            );
+            transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.1s ease;
+            will-change: transform, opacity;
+        }
+
+        .curtain-overlay.is-open .curtain-top-valance {
+            transform: translateY(-115%);
+            opacity: 0;
+        }
+
+        .curtain-sides-wrap {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            height: 100%;
+        }
+
+        .curtain-panel {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 50.5%;
+            height: 100%;
+            background:
+                repeating-linear-gradient(
+                    90deg,
+                    rgba(232, 238, 245, 0.14) 0px,
+                    rgba(255, 248, 238, 0.04) 10px,
+                    rgba(18, 1, 3, 0.56) 21px,
+                    rgba(135, 13, 24, 0.28) 34px,
+                    rgba(16, 1, 3, 0.52) 48px
+                ),
+                linear-gradient(180deg, #6E0812 0%, #44040A 55%, #240104 100%);
+            box-shadow:
+                inset 0 20px 32px rgba(10, 1, 2, 0.45),
+                inset 0 -20px 32px rgba(10, 1, 2, 0.48);
+            transition: transform 1.45s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform;
+        }
+
+        /* Tutup penuh dari kiri ke tengah pada keadaan awal */
+        .curtain-panel--left {
+            left: 0;
+            transform: translateX(0);
+            border-right: 2px solid rgba(226, 231, 238, 0.45);
+            clip-path: polygon(0 0, 100% 0, 96% 48%, 100% 100%, 0 100%);
+            box-shadow: 12px 0 34px rgba(0, 0, 0, 0.58);
+        }
+
+        /* Tutup penuh dari kanan ke tengah pada keadaan awal */
+        .curtain-panel--right {
+            right: 0;
+            transform: translateX(0);
+            border-left: 2px solid rgba(226, 231, 238, 0.45);
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 4% 48%);
+            box-shadow: -12px 0 34px rgba(0, 0, 0, 0.58);
+        }
+
+        .curtain-overlay.is-open .curtain-panel--left {
+            transform: translateX(-105%);
+        }
+
+        .curtain-overlay.is-open .curtain-panel--right {
+            transform: translateX(105%);
+        }
+
+        .curtain-overlay.is-done {
+            display: none;
+        }
+
+        /* Confetti besar: bintang & hati silver, sparkles, dan kelopak kecil */
+        .chic-rain-layer {
+            position: fixed;
+            inset: 0;
+            z-index: 2200;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .chic-rain-layer.is-done {
+            display: none;
+        }
+
+        .falling-charm {
+            position: absolute;
+            top: -55px;
+            line-height: 1;
+            opacity: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+            will-change: transform, opacity;
+            animation: charmDrift linear forwards;
+        }
+
+        .falling-petal {
+            width: 14px;
+            height: 20px;
+            border-radius: 80% 0 80% 15%;
+            background: linear-gradient(160deg, var(--petal-color, #F3F5F8) 0%, #CBD2DC 100%);
+            box-shadow:
+                inset -2px -2px 4px rgba(0, 0, 0, 0.16),
+                0 4px 10px rgba(0, 0, 0, 0.25);
+            transform: rotate(35deg);
+        }
+
+        @keyframes charmDrift {
+            0% {
+                opacity: 0;
+                transform: translate3d(0, -45px, 0) rotate(0deg) scale(0.9);
+            }
+            14% {
+                opacity: 0.98;
+            }
+            86% {
+                opacity: 0.94;
+            }
+            100% {
+                opacity: 0;
+                transform: translate3d(var(--drift-x, 30px), calc(100vh + 70px), 0) rotate(var(--spin-deg, 220deg)) scale(1.05);
+            }
+        }
+
+        /* ==========================================
+           HOMEPAGE — UNIFIED BURGUNDY CARD (NO TOP TABS)
+           ========================================== */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        .welcome-banner-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin: 6px auto 18px;
+            padding: 8px 16px;
+            text-align: center;
+        }
+
+        .welcome-banner-title {
+            margin: 0 !important;
+            padding: 0 !important;
+            border: none !important;
+            font-family: 'Bodoni Moda', Georgia, serif !important;
+            font-style: italic !important;
+            font-weight: 700 !important;
+            font-size: clamp(1.45rem, 3vw, 2.2rem) !important;
+            line-height: 1.2 !important;
+            letter-spacing: 0.02em;
+            color: #F7F3EB !important;
+        }
+
+        .welcome-side-heart {
+            color: #F5EBD6;
+            font-size: 1.25rem;
+            line-height: 1;
+            text-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+            user-select: none;
+        }
+
+        /* Wrapper supaya gambar lace besar boleh duduk di belakang & timpa sedikit warna cream */
+        .home-card-stage {
+            position: relative;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .card-back-lace {
+            position: absolute;
+            z-index: 1;
+            top: -18px;
+            left: -22px;
+            width: calc(100% + 44px);
+            height: calc(100% + 36px);
+            object-fit: cover;
+            pointer-events: none;
+            user-select: none;
+            opacity: 0.92;
+        }
+
+        .card-back-lace:not([src]),
+        .card-back-lace[src=""] {
+            display: none;
+        }
+
+        .home-unified-card {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            min-height: 585px;
+            background: radial-gradient(circle at 68% 42%, #7D0C16 0%, #54060D 56%, #330206 100%);
+            border: 1px solid rgba(247, 243, 235, 0.22);
+            border-radius: 6px;
+            box-shadow: 0 14px 30px rgba(24, 3, 5, 0.26);
+            padding: 28px 32px 26px;
+            display: grid;
+            grid-template-columns: minmax(260px, 330px) 1fr;
+            gap: 28px;
+            align-items: center;
+            overflow: hidden;
+            color: #F7F3EB;
+        }
+
+        /* ---------- KIRI: TYRA, LIVE CLOCK (HARI + TARIKH + MASA/SAAT) & SPOTIFY ---------- */
+        .left-info-panel {
+            position: relative;
+            z-index: 6;
+            align-self: stretch;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: flex-start;
+            gap: 12px;
+            padding-top: 2px;
+        }
+
+        .left-tyra-title {
+            margin: 0 0 2px !important;
+            padding: 0 !important;
+            border: none !important;
+            font-family: 'Bodoni Moda', Georgia, serif !important;
+            font-weight: 600 !important;
+            font-size: 2.25rem !important;
+            line-height: 1.05 !important;
+            letter-spacing: 0.02em;
+            color: #F7F3EB !important;
+            text-decoration: none;
+        }
+
+        .orig-clock-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+            background-color: #240205;
+            color: #F7F3EB;
+            border: 1px solid rgba(247, 243, 235, 0.24);
+            border-radius: 8px;
+            padding: 7px 13px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-size: 0.78rem;
+            font-weight: 500;
+            box-shadow: 0 6px 14px rgba(15, 2, 3, 0.38);
+        }
+
+        .orig-spotify-card {
+            width: 100%;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 12px 24px rgba(12, 1, 2, 0.48);
+            background-color: #191414;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .orig-spotify-card iframe {
+            display: block;
+            width: 100%;
+            height: 352px;
+            border: 0;
+        }
+
+        /* ---------- KANAN: WELCOME TO MY PORTFOLIO ! + FRAME ZEBRA & GAMBAR TYRA ---------- */
+        .right-showcase-column {
+            position: relative;
+            z-index: 4;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .right-arch-stage {
+            position: relative;
+            width: min(650px, 100%);
+            min-height: 444px;
+            margin: 0 auto;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        .arched-word-svg {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            height: auto;
+            display: block;
+            overflow: visible;
+            transform: translateY(-18px);
+        }
+
+        .arched-word-text {
+            font-family: 'Bodoni Moda', Georgia, serif;
+            font-style: italic;
+            font-weight: 600;
+            font-size: 38px;
+            letter-spacing: 0.02em;
+            fill: #F7F3EB;
+        }
+
+        /* Bintang & heart di tepi frame */
+        .sparkles-layer {
+            position: absolute;
+            inset: 0;
+            z-index: 4;
+            pointer-events: none;
+        }
+
+        .star-glyph {
+            position: absolute;
+            color: #F3EFE6;
+            line-height: 1;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+            user-select: none;
+        }
+
+        .star-1 { top: 45%; left: 16%; font-size: 1.15rem; transform: rotate(-12deg); }
+        .star-2 { top: 48%; left: 12%; font-size: 0.78rem; }
+        .star-3 { top: 59%; left: 13%; font-size: 1.15rem; color: #F5EBD6; transform: rotate(-8deg); }
+        .star-4 { top: 74%; left: 15%; font-size: 1.15rem; transform: rotate(10deg); }
+        .star-5 { top: 85%; left: 19%; font-size: 0.74rem; }
+        .star-6 { top: 89%; left: 17%; font-size: 0.68rem; }
+
+        .star-7 { top: 40%; right: 17%; font-size: 0.78rem; }
+        .star-8 { top: 48%; right: 12%; font-size: 1.15rem; transform: rotate(14deg); }
+        .star-9 { top: 60%; right: 13%; font-size: 1.15rem; color: #F5EBD6; transform: rotate(9deg); }
+        .star-10 { top: 75%; right: 13%; font-size: 1.25rem; transform: rotate(-10deg); }
+        .star-11 { top: 84%; right: 19%; font-size: 0.76rem; }
+        .star-12 { top: 86%; right: 16%; font-size: 0.94rem; }
+
+        /* Bingkai gambar zebra print */
+        .right-photo-holder {
+            position: absolute;
+            z-index: 3;
+            top: 112px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(265px, 52%);
+            height: 325px;
+            padding: 20px;
+            border-radius: 18px;
+            overflow: hidden;
+            background-color: #260306;
+            box-shadow: 0 20px 38px rgba(10, 1, 2, 0.68);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .zebra-frame-img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Gambar kau sendiri di atas zebra print -> tekan gambar ni bawa ke biodata.html */
+        .tyra-photo-link {
+            position: relative;
+            z-index: 2;
+            display: block;
+            width: 100%;
+            height: 100%;
+            border-radius: 8px;
+            overflow: hidden;
+            text-decoration: none;
+        }
+
+        .poster-subject-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 18%;
+            display: block;
+            border-radius: 8px;
+            transition: transform 0.25s ease;
+        }
+
+        .tyra-photo-link:hover .poster-subject-photo {
+            transform: scale(1.02);
+        }
+
+        /* Badge statik by Tyra (dinaikkan lagi ke atas supaya lebih dekat dengan petak gambar) */
+        .right-bottom-pill-wrap {
+            position: relative;
+            z-index: 6;
+            margin-top: -42px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .right-bottom-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 155px;
+            padding: 9px 28px;
+            background-color: #2A0407;
+            color: #F7F3EB;
+            border: 1px solid rgba(247, 243, 235, 0.24);
+            border-radius: 999px;
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-style: italic;
+            font-size: 1.12rem;
+            box-shadow: 0 6px 14px rgba(10, 1, 2, 0.45);
+            user-select: none;
+        }
+
+        /* ---------- FLOATING CHATBOT WIDGET ---------- */
+        .zine-chatbot-fab {
+            position: fixed;
+            right: 22px;
+            bottom: 22px;
+            z-index: 1050;
+            background-color: #5C0D12;
+            color: #F7F3EB;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            border-radius: 999px;
+            padding: 10px 16px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-size: 0.86rem;
+            cursor: pointer;
+            box-shadow: 0 10px 24px rgba(20, 4, 6, 0.38);
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            text-transform: none !important;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .zine-chatbot-fab:hover {
+            background-color: #3B070B;
+            transform: translateY(-2px);
+        }
+
+        .zine-chatbot-panel {
+            display: none;
+            position: fixed;
+            right: 22px;
+            bottom: 74px;
+            z-index: 1050;
+            width: min(330px, calc(100vw - 32px));
+            background-color: #F7F5EE;
+            border: 2px solid #5C0D12;
+            border-radius: 12px;
+            box-shadow: 0 16px 34px rgba(20, 4, 6, 0.42);
+            overflow: hidden;
+            color: #241919;
+        }
+
+        .zine-chatbot-panel.open {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .zine-chatbot-head {
+            background-color: #5C0D12;
+            color: #F7F3EB;
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.05rem;
+        }
+
+        .zine-chatbot-close {
+            background: none;
+            border: none;
+            color: #F7F3EB;
+            font-size: 1.15rem;
+            cursor: pointer;
+            line-height: 1;
+            padding: 0 4px;
+        }
+
+        .zine-chatbot-messages {
+            padding: 12px;
+            max-height: 230px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-size: 0.82rem;
+        }
+
+        .chat-bubble {
+            padding: 8px 11px;
+            border-radius: 9px;
+            line-height: 1.4;
+            max-width: 88%;
+        }
+
+        .chat-bubble--bot {
+            background-color: #EAE4D7;
+            color: #241919;
+            align-self: flex-start;
+        }
+
+        .chat-bubble--user {
+            background-color: #5C0D12;
+            color: #F7F3EB;
+            align-self: flex-end;
+        }
+
+        .zine-chatbot-form {
+            display: flex;
+            border-top: 1px solid #D8CEBC;
+            background-color: #FFFFFF;
+        }
+
+        .zine-chatbot-input {
+            flex: 1;
+            border: none;
+            padding: 9px 11px;
+            font-size: 0.82rem;
+            outline: none;
+            color: #241919;
+        }
+
+        .zine-chatbot-send {
+            background-color: #5C0D12;
+            color: #F7F3EB;
+            border: none;
+            padding: 0 13px;
+            font-size: 0.82rem;
+            cursor: pointer;
+            text-transform: none !important;
+        }
+
+        /* ---------- KIRI: TYRA + KOTAK CREAM + HEART + ENVELOPE BURGUNDY POP ---------- */
+        .left-invite-row {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .cream-know-box {
+            position: relative;
+            flex: 1;
+            background:
+                radial-gradient(circle at 12px 12px, rgba(72, 4, 10, 0.08) 2px, transparent 2.5px),
+                radial-gradient(circle at calc(100% - 12px) 12px, rgba(72, 4, 10, 0.08) 2px, transparent 2.5px),
+                radial-gradient(circle at 12px calc(100% - 12px), rgba(72, 4, 10, 0.08) 2px, transparent 2.5px),
+                radial-gradient(circle at calc(100% - 12px) calc(100% - 12px), rgba(72, 4, 10, 0.08) 2px, transparent 2.5px),
+                #F7F3EB;
+            color: #48040A;
+            border: 2px dashed rgba(72, 4, 10, 0.34);
+            outline: 4px solid #F7F3EB;
+            outline-offset: -1px;
+            border-radius: 12px;
+            padding: 13px 16px;
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-style: italic;
+            font-weight: 600;
+            font-size: 1.18rem;
+            line-height: 1.25;
+            box-shadow:
+                0 0 0 1.5px rgba(247, 243, 235, 0.75),
+                0 8px 18px rgba(15, 2, 3, 0.36);
+            text-align: center;
+        }
+
+        .cream-know-box::after {
+            content: "";
+            position: absolute;
+            inset: 4px;
+            border-radius: 8px;
+            border: 1px dotted rgba(72, 4, 10, 0.24);
+            pointer-events: none;
+        }
+
+        .beside-cream-heart {
+            flex-shrink: 0;
+            font-size: 1.55rem;
+            line-height: 1;
+            color: #F7F3EB;
+            text-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+            user-select: none;
+            animation: gentleHeartPulse 2.2s ease-in-out infinite;
+        }
+
+        @keyframes gentleHeartPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.14); }
+        }
+
+        .burgundy-envelope-stage {
+            position: relative;
+            width: 100%;
+            margin-top: 12px;
+            padding-top: 56px;
+            display: flex;
+            justify-content: center;
+            overflow: visible;
+        }
+
+        .burgundy-envelope-btn {
+            position: relative;
+            width: 100%;
+            max-width: 295px;
+            background: transparent !important;
+            border: 0 !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            box-shadow: none !important;
+            cursor: pointer;
+            text-transform: none !important;
+            outline: none;
+            overflow: visible;
+        }
+
+        .envelope-pop-card {
+            position: relative;
+            z-index: 3;
+            margin: 0 14px -44px;
+            padding: 12px 14px 50px;
+            background-color: #F7F3EB;
+            color: #48040A;
+            border: 1.5px dashed rgba(72, 4, 10, 0.35);
+            border-bottom: 0;
+            border-radius: 12px 12px 4px 4px;
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-style: italic;
+            font-weight: 600;
+            font-size: 1.04rem;
+            line-height: 1.3;
+            text-align: center;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.32);
+            transform: translateY(12px);
+            transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.42s ease;
+            will-change: transform;
+        }
+
+        .envelope-pop-card::before {
+            content: "";
+            position: absolute;
+            top: -7px;
+            left: 6px;
+            right: 6px;
+            height: 8px;
+            background-image: radial-gradient(circle at 6px 8px, transparent 4.5px, #F7F3EB 5px);
+            background-size: 12px 8px;
+            background-repeat: repeat-x;
+            pointer-events: none;
+        }
+
+        .burgundy-envelope-stage:hover .envelope-pop-card,
+        .burgundy-envelope-btn:hover .envelope-pop-card,
+        .burgundy-envelope-btn:focus-visible .envelope-pop-card,
+        .burgundy-envelope-btn.is-popped .envelope-pop-card {
+            transform: translateY(-54px);
+            box-shadow: 0 16px 28px rgba(0, 0, 0, 0.46);
+        }
+
+        .envelope-body {
+            position: relative;
+            z-index: 2;
+            height: 128px;
+            border-radius: 8px;
+            background: linear-gradient(180deg, #7A0B15 0%, #4E050C 100%);
+            border: 1px solid rgba(247, 243, 235, 0.28);
+            box-shadow: 0 12px 24px rgba(12, 1, 2, 0.52);
+            overflow: hidden;
+        }
+
+        .envelope-lace-trim {
+            position: absolute;
+            z-index: 4;
+            left: 0;
+            right: 0;
+            top: 0;
+            height: 14px;
+            background-image:
+                radial-gradient(circle at 7px 2px, rgba(247, 243, 235, 0.92) 2.2px, transparent 2.6px),
+                radial-gradient(circle at 7px 9px, rgba(247, 243, 235, 0.65) 1.5px, transparent 2px);
+            background-size: 14px 14px;
+            background-repeat: repeat-x;
+            pointer-events: none;
+        }
+
+        .envelope-flap-left::after,
+        .envelope-flap-right::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(circle, rgba(247, 243, 235, 0.45) 1.2px, transparent 1.6px);
+            background-size: 9px 9px;
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        .envelope-flap-left {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #8B0E19 0%, #5B060E 100%);
+            clip-path: polygon(0 0, 54% 52%, 0 100%);
+        }
+
+        .envelope-flap-right {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(225deg, #820D18 0%, #53050C 100%);
+            clip-path: polygon(100% 0, 46% 52%, 100% 100%);
+        }
+
+        .envelope-flap-bottom {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, #650710 0%, #3E0308 100%);
+            clip-path: polygon(0 100%, 50% 44%, 100% 100%);
+            border-top: 1px solid rgba(247, 243, 235, 0.16);
+        }
+
+        .envelope-seal-heart {
+            position: absolute;
+            z-index: 3;
+            left: 50%;
+            top: 52%;
+            transform: translate(-50%, -50%);
+            width: 30px;
+            height: 30px;
+            border-radius: 999px;
+            background-color: #F7F3EB;
+            color: #650710;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+        }
+
+        .click-pic-hint {
+            margin-top: 10px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #F7F3EB;
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-style: italic;
+            font-size: 1.05rem;
+            letter-spacing: 0.01em;
+            text-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+            user-select: none;
+        }
+
+        .click-pic-arrow {
+            font-style: normal;
+            font-size: 1.15rem;
+            line-height: 1;
+            animation: arrowNudge 1.6s ease-in-out infinite;
+        }
+
+        @keyframes arrowNudge {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(3px, -3px); }
+        }
+
+        @media (max-width: 860px) {
+            .card-back-lace {
+                top: -12px;
+                left: -12px;
+                width: calc(100% + 24px);
+                height: calc(100% + 24px);
+            }
+
+            .home-unified-card {
+                grid-template-columns: 1fr;
+                gap: 24px;
+                padding: 20px 16px 24px;
+            }
+
+            .right-arch-stage {
+                min-height: 360px;
+            }
+
+            .arched-word-svg {
+                transform: translateY(-12px);
+            }
+
+            .arched-word-text {
+                font-size: 28px;
+            }
+
+            .right-photo-holder {
+                top: 96px;
+                width: min(230px, 58%);
+                height: 278px;
+                padding: 16px;
+            }
+
+            .right-bottom-pill-wrap {
+                margin-top: -34px;
+            }
+
+            .sparkles-layer {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body class="zine-homepage">
+
+    <!-- TIRAI LANGSIR BERLIPAT PEMBUKA -->
+    <div id="curtainOverlay" class="curtain-overlay" aria-hidden="true">
+        <div class="curtain-top-valance"></div>
+        <div class="curtain-sides-wrap">
+            <div class="curtain-panel curtain-panel--left"></div>
+            <div class="curtain-panel curtain-panel--right"></div>
+        </div>
+    </div>
+
+    <!-- CONFETTI BESAR: BINTANG & HATI SILVER, SPARKLES & KELOPAK KECIL -->
+    <div id="chicRainLayer" class="chic-rain-layer" aria-hidden="true"></div>
+
+    <header class="binder-header">
+        <div class="welcome-banner-wrap">
+            <span class="welcome-side-heart" aria-hidden="true">&hearts;</span>
+            <h1 class="welcome-banner-title">greetings everyone !</h1>
+            <span class="welcome-side-heart" aria-hidden="true">&hearts;</span>
+        </div>
+    </header>
+
+    <main class="binder-main">
+        <div class="home-card-stage">
+            <!-- 3. LETAK GAMBAR LACE BESAR KAT SINI (duduk di belakang kotak merah & timpa sedikit warna cream): -->
+            <img
+                id="backLaceImg"
+                src=""
+                alt="Large lace overlay"
+                class="card-back-lace"
+            >
+
+            <section class="home-unified-card" aria-label="Unified Burgundy Homepage Card">
+                <!-- KIRI: NAMA TYRA, KOTAK CREAM + HEART & ENVELOPE BURGUNDY POP -->
+                <aside class="left-info-panel" aria-label="Get to Know Me and Invitation Envelope">
+                    <h2 class="left-tyra-title">tyra</h2>
+
+                    <div class="left-invite-row">
+                        <div class="cream-know-box">get to know me more</div>
+                        <span class="beside-cream-heart" aria-hidden="true">&hearts;</span>
+                    </div>
+
+                    <div class="burgundy-envelope-stage">
+                        <button
+                            type="button"
+                            id="burgundyInviteEnvelope"
+                            class="burgundy-envelope-btn"
+                            onclick="this.classList.toggle('is-popped')"
+                            aria-label="u are invited to my visit my website"
+                        >
+                            <div class="envelope-pop-card">u are invited to my visit my website</div>
+                            <div class="envelope-body" aria-hidden="true">
+                                <span class="envelope-lace-trim"></span>
+                                <span class="envelope-flap-left"></span>
+                                <span class="envelope-flap-right"></span>
+                                <span class="envelope-flap-bottom"></span>
+                                <span class="envelope-seal-heart">&hearts;</span>
+                            </div>
+                        </button>
+                    </div>
+                </aside>
+
+                <!-- KANAN: WELCOME TO MY PORTFOLIO ! + ZEBRA PRINT & GAMBAR TYRA -->
+                <div class="right-showcase-column">
+                    <div class="right-arch-stage">
+                        <svg class="arched-word-svg" viewBox="0 0 600 485" aria-label="welcome to my portfolio !">
+                            <defs>
+                                <path id="unifiedCardArc" d="M 14,462 A 286,418 0 0,1 586,462" />
+                            </defs>
+                            <text class="arched-word-text">
+                                <textPath href="#unifiedCardArc" startOffset="50%" text-anchor="middle">
+                                    welcome to my portfolio !
+                                </textPath>
+                            </text>
+                        </svg>
+
+                        <div class="sparkles-layer" aria-hidden="true">
+                            <span class="star-glyph star-1">&#9733;</span>
+                            <span class="star-glyph star-2">&#10022;</span>
+                            <span class="star-glyph star-3">&hearts;</span>
+                            <span class="star-glyph star-4">&#9733;</span>
+                            <span class="star-glyph star-5">&#10022;</span>
+                            <span class="star-glyph star-6">&#9733;</span>
+                            <span class="star-glyph star-7">&#10022;</span>
+                            <span class="star-glyph star-8">&#9733;</span>
+                            <span class="star-glyph star-9">&hearts;</span>
+                            <span class="star-glyph star-10">&#9733;</span>
+                            <span class="star-glyph star-11">&#10022;</span>
+                            <span class="star-glyph star-12">&#9733;</span>
+                        </div>
+
+                        <div id="zebraFrameBox" class="right-photo-holder">
+                            <!-- 1. LETAK GAMBAR ZEBRA PRINT KAU KAT SINI: -->
+                            <img
+                                id="zebraFrameImg"
+                                src="images/zebra.jpg"
+                                alt="Zebra print frame"
+                                class="zebra-frame-img"
+                            >
+
+                            <!-- 2. LETAK GAMBAR KAU KAT SINI (tekan gambar ni bawa ke biodata.html): -->
+                            <a href="biodata.html" class="tyra-photo-link" aria-label="Go to Tyra's Biodata">
+                                <img
+                                    id="tyraPhotoImg"
+                                    src="images/matcha tyra.jpeg"
+                                    alt="Tyra photo"
+                                    class="poster-subject-photo"
+                                >
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="right-bottom-pill-wrap">
+                        <span class="right-bottom-pill">by Tyra</span>
+                    </div>
+
+                    <div class="click-pic-hint" aria-hidden="true">
+                        <span class="click-pic-arrow">&#8599;</span>
+                        <span>click my picture go to my biodata</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- CHATBOT WIDGET -->
+    <button
+        type="button"
+        class="zine-chatbot-fab"
+        onclick="toggleChatbot()"
+        aria-label="Open Tyra's Chat Assistant"
+    >
+        <span>&#128172;</span>
+        <span>ask tyra bot</span>
+    </button>
+
+    <div id="zineChatbotPanel" class="zine-chatbot-panel" role="dialog" aria-label="Tyra's Chat Assistant">
+        <div class="zine-chatbot-head">
+            <span>tyra&rsquo;s zine bot</span>
+            <button type="button" class="zine-chatbot-close" onclick="toggleChatbot()" aria-label="Close chat">&times;</button>
+        </div>
+        <div id="zineChatbotMessages" class="zine-chatbot-messages">
+            <div class="chat-bubble chat-bubble--bot">
+                Hi! Ask me about Tyra&rsquo;s biodata, education, gallery, or contact details.
+            </div>
+        </div>
+        <form class="zine-chatbot-form" onsubmit="sendChatbotMessage(event)">
+            <input
+                id="zineChatbotInput"
+                type="text"
+                class="zine-chatbot-input"
+                placeholder="Type a question..."
+                autocomplete="off"
+                required
+            >
+            <button type="submit" class="zine-chatbot-send">Send</button>
+        </form>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Nur Athirah binti Yusof. All Rights Reserved. Created by Tyra | IMD318</p>
+    </footer>
+
+    <script>
+        /* ==========================================
+           TIRAI LANGSIR + CONFETTI BESAR (BINTANG & HATI SILVER, SPARKLES, KELOPAK)
+           ========================================== */
+        function spawnChicConfetti(count = 76) {
+            const layer = document.getElementById('chicRainLayer');
+            if (!layer) return;
+
+            const silverCharms = ['★', '♥', '✦', '✧'];
+            const silverColors = ['#E6ECF2', '#CFD7E0', '#F7F9FC', '#B8C3D0'];
+            const petalColors = ['#E5EBF1', '#F6E8E8', '#DCE3EC', '#F2ECE4'];
+
+            for (let i = 0; i < count; i++) {
+                const charm = document.createElement('span');
+                charm.className = 'falling-charm';
+
+                const mode = i % 4;
+                const leftPercent = Math.random() * 96 + 2;
+                const duration = (Math.random() * 1.35 + 1.7).toFixed(2);
+                const delay = (Math.random() * 1.15 + 0.15).toFixed(2);
+                const driftX = `${Math.round((Math.random() - 0.5) * 140)}px`;
+                const spinDeg = `${Math.round((Math.random() > 0.5 ? 1 : -1) * (180 + Math.random() * 250))}deg`;
+
+                charm.style.left = `${leftPercent}%`;
+                charm.style.setProperty('--drift-x', driftX);
+                charm.style.setProperty('--spin-deg', spinDeg);
+                charm.style.animationDuration = `${duration}s`;
+                charm.style.animationDelay = `${delay}s`;
+
+                if (mode === 3) {
+                    const petal = document.createElement('span');
+                    petal.className = 'falling-petal';
+                    petal.style.setProperty('--petal-color', petalColors[i % petalColors.length]);
+                    const pScale = (Math.random() * 0.5 + 0.95).toFixed(2);
+                    petal.style.transform = `rotate(35deg) scale(${pScale})`;
+                    charm.appendChild(petal);
+                } else {
+                    const symbol = mode === 0 ? '★' : mode === 1 ? '♥' : silverCharms[i % silverCharms.length];
+                    charm.textContent = symbol;
+                    charm.style.color = silverColors[i % silverColors.length];
+                    charm.style.fontSize = `${(Math.random() * 0.8 + 1.35).toFixed(2)}rem`;
+                }
+
+                layer.appendChild(charm);
+            }
+
+            setTimeout(() => {
+                layer.classList.add('is-done');
+            }, 3900);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const overlay = document.getElementById('curtainOverlay');
+            spawnChicConfetti(76);
+
+            if (!overlay) return;
+
+            requestAnimationFrame(() => {
+                setTimeout(() => {
+                    overlay.classList.add('is-open');
+                }, 420);
+            });
+
+            setTimeout(() => {
+                overlay.classList.add('is-done');
+            }, 2050);
+        });
+
+        /* ==========================================
+           TAMPAL LINK SPOTIFY BIASA TYRA DI SINI
+           (Tak perlu link embed — tampal link share/open biasa pun akan ditukar automatik ke embed)
+           Contoh:
+           - https://open.spotify.com/playlist/...
+           - https://open.spotify.com/track/...
+           - https://open.spotify.com/album/...
+           ========================================== */
+        // TAMPAL LINK PLAYLIST DARI SPOTIFY APP KAT LAPTOP AWAK DI SINI:
+        const PLAYLIST_LINK = 'https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M?si=c01bf487ad1d430a';
+
+        function loadSpotifyAppLink(raw) {
+            const iframe = document.getElementById('spotifyPlayerIframe');
+            if (!iframe || !raw) return;
+
+            const match = raw.trim().match(/(?:playlist\/|spotify:playlist:)([a-zA-Z0-9]+)/);
+            if (match) {
+                iframe.src = `https://open.spotify.com/embed/playlist/${match[1]}?utm_source=generator&theme=0`;
+            }
+        }
+
+        loadSpotifyAppLink(PLAYLIST_LINK);
+
+        /* ==========================================
+           LIVE CLOCK (HARI + TARIKH + MASA & SAAT)
+           ========================================== */
+        function updateLiveClock() {
+            const dayEl = document.getElementById('liveDay');
+            const dateEl = document.getElementById('liveDate');
+            const timeEl = document.getElementById('liveTime');
+            if (!dayEl || !dateEl || !timeEl) return;
+
+            const now = new Date();
+            const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+            dayEl.textContent = days[now.getDay()];
+            dateEl.textContent = `${now.getMonth() + 1}/${now.getDate()}/${now.getFullYear()}`;
+            timeEl.textContent = now.toLocaleTimeString('en-US', {
+                hour: 'numeric',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: true
+            });
+        }
+
+        updateLiveClock();
+        setInterval(updateLiveClock, 1000);
+
+        function toggleChatbot() {
+            const panel = document.getElementById('zineChatbotPanel');
+            if (!panel) return;
+            panel.classList.toggle('open');
+            if (panel.classList.contains('open')) {
+                const input = document.getElementById('zineChatbotInput');
+                if (input) input.focus();
+            }
+        }
+
+        function getChatbotReply(rawText) {
+            const q = rawText.toLowerCase();
+            if (q.includes('contact') || q.includes('email') || q.includes('phone') || q.includes('hubungi')) {
+                return 'Open the Contact tab at the top to find Tyra\'s email, phone number, and social links.';
+            }
+            if (q.includes('gallery') || q.includes('photo') || q.includes('foto') || q.includes('photobooth')) {
+                return 'Open the Gallery tab at the top to explore the 3x3 archive grid, stamp frames, and the 5-shot photobooth strip.';
+            }
+            if (q.includes('biodata') || q.includes('about') || q.includes('siapa')) {
+                return 'Tyra is an Information Management student (IMD318) who enjoys reading, music, chess, Sudoku, and scrapbook zine layouts.';
+            }
+            if (q.includes('music') || q.includes('spotify') || q.includes('lagu')) {
+                return 'There is a Spotify player on the left side of the homepage so you can play tracks while browsing.';
+            }
+            return 'This portfolio is for IMD318 by Nur Athirah. Try asking about biodata, gallery, music, or contact!';
+        }
+
+        function sendChatbotMessage(event) {
+            event.preventDefault();
+            const input = document.getElementById('zineChatbotInput');
+            const box = document.getElementById('zineChatbotMessages');
+            if (!input || !box) return;
+
+            const text = input.value.trim();
+            if (!text) return;
+
+            const userBubble = document.createElement('div');
+            userBubble.className = 'chat-bubble chat-bubble--user';
+            userBubble.textContent = text;
+            box.appendChild(userBubble);
+
+            const botBubble = document.createElement('div');
+            botBubble.className = 'chat-bubble chat-bubble--bot';
+            botBubble.textContent = getChatbotReply(text);
+            box.appendChild(botBubble);
+
+            input.value = '';
+            box.scrollTop = box.scrollHeight;
+        }
+    </script>
+</body>
+</html>

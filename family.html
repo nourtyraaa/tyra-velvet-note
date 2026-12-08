@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Beloved Family - Nur Athirah | IMD318</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* ==========================================
+           HEADER TITLE — CLEAN BOLD GEORGIA ITALIC LOWERCASE ("my beloved family")
+           ========================================== */
+        .family-title-banner {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            margin-top: 2px;
+        }
+
+        .family-header-heart {
+            position: relative;
+            top: 1px;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            font-style: normal;
+            font-size: 2.1rem;
+            line-height: 1;
+            color: #F7F3EB;
+            text-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+            user-select: none;
+        }
+
+        .binder-header .clean-family-heading {
+            margin: 0 !important;
+            padding: 6px 10px 4px !important;
+            border: none !important;
+            font-family: 'Georgia', 'Times New Roman', serif !important;
+            font-style: italic !important;
+            font-weight: 700 !important;
+            text-transform: lowercase !important;
+            letter-spacing: 0.02em !important;
+            line-height: 1.15 !important;
+            color: #F7F3EB !important;
+        }
+
+        /* ==========================================
+           FAMILY PAGE — IMG BACKGROUND IN HTML & HEART COLLAGE
+           ========================================== */
+        .family-split-sheet {
+            position: relative;
+            background-color: var(--oat-sheet);
+            border: 1px solid var(--oat-border);
+            box-shadow: 0 12px 26px rgba(36, 9, 11, 0.18);
+            padding: 44px 28px 50px;
+            overflow: hidden;
+        }
+
+        .family-bg-img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border: none !important;
+            box-shadow: none !important;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .family-heart-canvas {
+            position: relative;
+            z-index: 2;
+            max-width: 1020px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* Grid 12 kolum dengan baris 82px & jarak 10px yang sekata */
+        .heart-mosaic-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            grid-auto-rows: 82px;
+            gap: 10px;
+            align-items: stretch;
+        }
+
+        .heart-photo-tile {
+            position: relative;
+            margin: 0;
+            padding: 5px;
+            background-color: #FAF7F0;
+            border: 1px solid #D5C9B8;
+            border-radius: 2px;
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: 0 6px 14px rgba(24, 6, 8, 0.22);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, z-index 0.2s ease;
+        }
+
+        .heart-photo-tile:nth-child(odd) {
+            transform: rotate(-0.8deg);
+        }
+
+        .heart-photo-tile:nth-child(even) {
+            transform: rotate(0.8deg);
+        }
+
+        .heart-photo-tile:hover {
+            transform: rotate(0deg) scale(1.04);
+            box-shadow: 0 12px 22px rgba(24, 6, 8, 0.36);
+            z-index: 12;
+        }
+
+        .heart-photo-tile img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            border: 1px solid rgba(36, 9, 11, 0.08);
+        }
+
+        /* ----- LOBUS KIRI HATI ----- */
+        .tile-l-top-left {
+            grid-column: 1 / 3;
+            grid-row: 1 / 3;
+        }
+        .tile-l-top-right {
+            grid-column: 3 / 5;
+            grid-row: 1 / 3;
+        }
+        .tile-l-mid-left {
+            grid-column: 1 / 3;
+            grid-row: 3 / 5;
+        }
+        .tile-l-mid-right {
+            grid-column: 3 / 5;
+            grid-row: 3 / 5;
+        }
+        .tile-l-low-left {
+            grid-column: 2 / 4;
+            grid-row: 5 / 7;
+        }
+        .tile-l-low-right {
+            grid-column: 4 / 5;
+            grid-row: 5 / 6;
+        }
+
+        /* ----- TENGAH UTAMA (LEKUK ATAS TERPELIHARA DI BARIS 1) ----- */
+        .tile-center-main {
+            grid-column: 5 / 9;
+            grid-row: 2 / 6;
+            transform: rotate(0deg) !important;
+            padding: 6px;
+        }
+        .tile-center-main:hover {
+            transform: scale(1.03) !important;
+        }
+
+        /* ----- LOBUS KANAN HATI ----- */
+        .tile-r-top-left {
+            grid-column: 9 / 11;
+            grid-row: 1 / 3;
+        }
+        .tile-r-top-right {
+            grid-column: 11 / 13;
+            grid-row: 1 / 3;
+        }
+        .tile-r-mid-left {
+            grid-column: 9 / 11;
+            grid-row: 3 / 5;
+        }
+        .tile-r-mid-right {
+            grid-column: 11 / 13;
+            grid-row: 3 / 5;
+        }
+        .tile-r-low-left {
+            grid-column: 9 / 10;
+            grid-row: 5 / 6;
+        }
+        .tile-r-low-right {
+            grid-column: 10 / 12;
+            grid-row: 5 / 7;
+        }
+
+        /* ----- HUJUNG MERUNCING BAWAH HATI ----- */
+        .tile-tip-left {
+            grid-column: 4 / 6;
+            grid-row: 6 / 8;
+        }
+        .tile-tip-center {
+            grid-column: 6 / 9;
+            grid-row: 6 / 8;
+        }
+        .tile-tip-right {
+            grid-column: 9 / 10;
+            grid-row: 6 / 8;
+        }
+        .tile-tip-point {
+            grid-column: 6 / 8;
+            grid-row: 8 / 10;
+        }
+
+        /* ----- KAD DEFINISI "HOME" DI BAWAH KANAN ----- */
+        .home-definition-card {
+            max-width: 265px;
+            margin-left: auto;
+            margin-right: 4%;
+            margin-top: -20px;
+            padding: 16px 20px 18px;
+            background-color: #FAF7F0;
+            border: 1px solid var(--blood-main);
+            border-radius: 2px;
+            box-shadow: 0 8px 20px rgba(24, 6, 8, 0.24);
+            text-align: left;
+            position: relative;
+            z-index: 6;
+            transform: rotate(-1deg);
+        }
+
+        .home-definition-word {
+            margin: 0 0 2px;
+            padding: 0;
+            border: none !important;
+            text-decoration: none !important;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            font-weight: 400;
+            font-size: 2.2rem;
+            line-height: 1.05;
+            color: var(--blood-main);
+            letter-spacing: -0.02em;
+        }
+
+        .home-definition-pos {
+            margin: 0 0 8px;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            font-style: italic;
+            font-size: 0.76rem;
+            color: #6B5B57;
+        }
+
+        .home-definition-meaning {
+            margin: 0;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            font-size: 0.82rem;
+            line-height: 1.48;
+            color: #2B2525;
+        }
+
+        /* ----- MODAL PREVIEW FOTO KELUARGA ----- */
+        .family-modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 999;
+            background-color: rgba(20, 4, 6, 0.82);
+            justify-content: center;
+            align-items: center;
+            padding: 18px;
+        }
+
+        .family-modal-backdrop.open {
+            display: flex;
+        }
+
+        .family-modal-card {
+            max-width: 520px;
+            width: 100%;
+            background-color: var(--oat-sheet);
+            border: 3px solid var(--blood-main);
+            padding: 18px;
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
+            color: var(--ink-dark);
+        }
+
+        .family-modal-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            border-bottom: 1px solid var(--oat-border);
+            padding-bottom: 8px;
+        }
+
+        .family-modal-head h3 {
+            margin: 0;
+            font-family: 'Georgia', serif;
+            font-style: italic;
+            font-size: 1.25rem;
+            color: var(--blood-main);
+        }
+
+        .family-modal-close {
+            background-color: var(--blood-main);
+            color: var(--oat-ivory);
+            border: none;
+            padding: 5px 11px;
+            cursor: pointer;
+            font-size: 0.82rem;
+        }
+
+        .family-modal-card img {
+            width: 100%;
+            max-height: 360px;
+            object-fit: cover;
+            display: block;
+            margin-bottom: 10px;
+            border: 1px solid var(--oat-border);
+        }
+
+        .family-modal-card p {
+            margin: 0;
+            font-family: 'Georgia', serif;
+            font-size: 0.86rem;
+            line-height: 1.45;
+            color: var(--ink-muted);
+        }
+
+        /* ----- RESPONSIVE ----- */
+        @media (max-width: 820px) {
+            .family-split-sheet {
+                padding: 22px 12px 30px;
+            }
+
+            .heart-mosaic-grid {
+                grid-auto-rows: 46px;
+                gap: 6px;
+            }
+
+            .heart-photo-tile {
+                padding: 3px;
+            }
+
+            .home-definition-card {
+                margin: 20px auto 0;
+                max-width: 245px;
+                text-align: center;
+                transform: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="binder-header">
+        <div class="binder-title-wrap">
+            <p class="binder-kicker">my greatest blessing</p>
+            <div class="family-title-banner">
+                <h1 class="binder-heading clean-family-heading">my beloved family</h1>
+                <span class="family-header-heart" aria-hidden="true">&hearts;</span>
+            </div>
+        </div>
+        <nav class="binder-tabs" aria-label="Portfolio Divider Tabs">
+            <a href="index.html" class="binder-tab">homepage</a>
+            <a href="biodata.html" class="binder-tab">biodata</a>
+            <a href="experience.html" class="binder-tab">experience</a>
+            <a href="education.html" class="binder-tab">education</a>
+            <a href="family.html" class="binder-tab active">family</a>
+            <a href="gallery.html" class="binder-tab">gallery</a>
+            <a href="contact.html" class="binder-tab">contact</a>
+        </nav>
+    </header>
+
+    <main class="binder-main">
+
+        <section class="family-split-sheet" aria-label="Family Heart Collage">
+            <!-- Tukar src gambar background sendiri di sini -->
+            <img src="images/satin burgundy.png" alt="" class="family-bg-img">
+
+            <div class="family-heart-canvas">
+
+                <div class="heart-mosaic-grid">
+                    <!-- Lobus Kiri -->
+                    <figure class="heart-photo-tile tile-l-top-left" onclick="openFamilyPhoto('images/family-1.jpg', 'Family Moment 01', 'Quiet everyday memory with family.')">
+                        <img src="images/angah malika.jpeg" alt="Family Moment 01">
+                    </figure>
+
+                    <figure class="heart-photo-tile tile-l-top-right" onclick="openFamilyPhoto('images/family-2.jpg', 'Family Moment 02', 'Sweet laughter and warmth at home.')">
+                        <img src="images/kak nina upan along.jpeg" alt="Family Moment 02">
+                    </figure>
+
+                    <figure class="heart-photo-tile tile-l-mid-left" onclick="openFamilyPhoto('images/family-3.jpg', 'Family Dinner', 'Sharing stories and food around the table.')">
+                        <img src="images/uda gepuk.jpeg" alt="Family Dinner">
+                    </figure>
+
+                    <figure class="heart-photo-tile tile-l-mid-right" onclick="openFamilyPhoto('images/family-4.jpg', 'Family Moment 04', 'Dressed up together for a special occasion.')">
+                        <img src="images/uda malika.jpeg" alt="Family Moment 04">
+                    </figure>
+
+                    <figure class="heart-photo-tile tile-l-low-left" onclick="openFamilyPhoto('images/family-5.jpg', 'Family Moment 05', 'Warm smiles and casual hangout.')">
+                        <img src="images/ummi upan.jpeg" alt="Family Moment 05">
+                    </figure>
+
+                    <figure class="heart-photo-tile tile-l-low-right" onclick="openFamilyPhoto('images/family-6.jpg', 'Family Moment 06', 'Candid moments that feel like home.')">
+                        <img src="images/love lace.jpg" alt="Family Moment 06">
+                    </figure>
+
+                    <!-- Tengah Utama -->
+                    <figure class="heart-photo-tile tile-center-main" onclick="openFamilyPhoto('images/family-main.jpg', 'Together as One', 'My favorite people and my constant safe place.')">
+                        <img src="images/tgt as one.jpeg" alt="Together as One">
+                    </figure>
+
+                    <!-- Lobus Kanan -->
+                    <figure class="heart-photo-tile tile-r-top-left" onclick="openFamilyPhoto('images/family-7.jpg', 'Family Moment 07', 'Warmth and wisdom from family.')">
+                        <img src="images/me dukung upan.jpeg" alt="Family Moment 07">
+                    </figure>
+
+                    <figure class="heart-photo-tile tile-r-top-right" onclick="openFamilyPhoto('images/family-8.jpg', 'Family Moment 08', 'Quiet family snapshot.')">
+                        <img src="images/upan korea.jpeg" alt="Family Moment 08">
+                    </figure>
+
+                    <figure class="heart-photo-tile tile-r-mid-left" onclick="openFamilyPhoto('images/family-9.jpg', 'Family Moment 09', 'Close bond that never fades.')">
+                        <img src="images/upan tido.jpeg" alt="Family Moment 09">
+                    </figure>
+
+                    <figure class="heart-photo-tile tile-r-mid-right" onclick="openFamilyPhoto('images/family-10.jpg', 'Family Moment 10', 'Affection and simple happiness.')">
+                        <img src="images/uda me.jpeg" alt="Family Moment 10">
+                    </figure>
+
+                    <figure class="heart-photo-tile tile-r-low-left" onclick="openFamilyPhoto('images/family-11.jpg', 'Family Moment 11', 'Sweet keepsake photo.')">
+                        <img src="images/Little hearts snoopy.jpg" alt="Family Moment 11">
+                    </figure>
+
+                    <figure class="heart-photo-tile tile-r-low-right" onclick="openFamilyPhoto('images/family-12.jpg', 'Family Moment 12', 'Soft light and warm memories.')">
+                        <img src="images/baby ayyan.jpeg" alt="Family Moment 12">
+                    </figure>
+
+                    <!-- Hujung Meruncing Bawah Hati -->
+                    <figure class="heart-photo-tile tile-tip-left" onclick="openFamilyPhoto('images/family-13.jpg', 'Family Moment 13', 'Always there for each other.')">
+                        <img src="images/mini pki towel.jpeg" alt="Family Moment 13">
+                    </figure>
+
+                    <figure class="heart-photo-tile tile-tip-center" onclick="openFamilyPhoto('images/family-14.jpg', 'Family Moment 14', 'Grateful for every chapter together.')">
+                        <img src="images/malika turns 1.jpeg" alt="Family Moment 14">
+                    </figure>
+
+                    <figure class="heart-photo-tile tile-tip-right" onclick="openFamilyPhoto('images/family-15.jpg', 'Family Moment 15', 'Forever part of my story.')">
+                        <img src="images/family writing.jpg" alt="Family Moment 15">
+                    </figure>
+
+                    <figure class="heart-photo-tile tile-tip-point" onclick="openFamilyPhoto('images/family-16.jpg', 'Family Moment 16', 'Heart of everything.')">
+                        <img src="images/upan me uda.jpeg" alt="Family Moment 16">
+                    </figure>
+                </div>
+
+                <!-- Kad Definisi "home" di Bawah Kanan -->
+                <aside class="home-definition-card" aria-label="Definition of home">
+                    <h2 class="home-definition-word">home</h2>
+                    <p class="home-definition-pos">/hōm/ noun</p>
+                    <p class="home-definition-meaning">
+                        a place where you are always welcome and surrounded by those who love you.
+                    </p>
+                </aside>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modal Preview Foto Keluarga -->
+    <div id="familyPhotoModal" class="family-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="familyModalTitle">
+        <div class="family-modal-card">
+            <div class="family-modal-head">
+                <h3 id="familyModalTitle">Family Memory</h3>
+                <button type="button" class="family-modal-close" onclick="closeFamilyPhoto()">Close &times;</button>
+            </div>
+            <img id="familyModalImg" src="" alt="">
+            <p id="familyModalCaption"></p>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 All Rights Reserved. Created by Tyra | IMD318</p>
+    </footer>
+
+    <script>
+        const famModal = document.getElementById('familyPhotoModal');
+        const famTitle = document.getElementById('familyModalTitle');
+        const famImg = document.getElementById('familyModalImg');
+        const famCaption = document.getElementById('familyModalCaption');
+
+        function openFamilyPhoto(src, title, caption) {
+            famTitle.textContent = title;
+            famImg.src = src;
+            famImg.alt = title;
+            famCaption.textContent = caption;
+            famModal.classList.add('open');
+        }
+
+        function closeFamilyPhoto() {
+            famModal.classList.remove('open');
+        }
+
+        famModal.addEventListener('click', function (e) {
+            if (e.target === famModal) closeFamilyPhoto();
+        });
+    </script>
+
+</body>
+</html>

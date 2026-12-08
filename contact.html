@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Nur Athirah | IMD318</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* ==========================================
+           MATCHED BOLD GEORGIA ITALIC LOWERCASE HEADER TITLE ("contact 📞")
+           ========================================== */
+        .clean-contact-heading {
+            font-family: 'Georgia', 'Times New Roman', serif !important;
+            font-style: italic !important;
+            font-weight: 700 !important;
+            text-transform: lowercase !important;
+            letter-spacing: 0.02em;
+            line-height: 1.15;
+            padding: 6px 10px 4px;
+        }
+
+        .contact-title-phone {
+            font-style: normal;
+            margin-left: 6px;
+        }
+
+        /* ==========================================
+           CONTACT — BRIGHT LEOPARD WALLPAPER + CENTER MESSAGE BOX
+           ========================================== */
+        .contact-stage {
+            position: relative;
+            border: 1.5px solid var(--oat-border);
+            border-radius: 18px;
+            padding: 36px 24px 40px;
+            overflow: hidden;
+            background-color: #24090B;
+            box-shadow: 0 12px 26px rgba(36, 9, 11, 0.28);
+        }
+
+        /* Wallpaper leopard nampak jelas & tidak digelapkan */
+        .contact-bg-wallpaper {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            z-index: 0;
+            pointer-events: none;
+            border: none !important;
+            border-radius: 0 !important;
+            box-shadow: none !important;
+        }
+
+        .contact-center-column {
+            position: relative;
+            z-index: 2;
+            max-width: 540px;
+            margin: 0 auto;
+        }
+
+        /* Petak message dikecilkan sedikit & duduk di tengah */
+        .contact-form-card {
+            background-color: #FAF6EE;
+            border: 2px solid var(--espresso-dark);
+            border-radius: 20px;
+            padding: 22px 24px;
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.48);
+            color: var(--ink-dark);
+        }
+
+        .contact-form-title {
+            margin: 0 0 14px;
+            padding: 0;
+            border: none !important;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            font-size: 1.45rem;
+            font-weight: bold;
+            color: #2B0B0E !important;
+        }
+
+        .contact-field {
+            margin-bottom: 12px;
+        }
+
+        .contact-field label {
+            display: block;
+            margin-bottom: 5px;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--ink-muted);
+        }
+
+        .contact-field input,
+        .contact-field textarea {
+            width: 100%;
+            box-sizing: border-box;
+            background-color: #FFFFFF;
+            border: 1.5px solid #D8CFC0;
+            border-radius: 11px;
+            padding: 8px 12px;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-size: 0.84rem;
+            color: var(--ink-dark);
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .contact-field input:focus,
+        .contact-field textarea:focus {
+            border-color: var(--blood-main);
+            box-shadow: 0 0 0 3px rgba(122, 20, 26, 0.14);
+        }
+
+        .contact-field textarea {
+            min-height: 82px;
+            resize: vertical;
+        }
+
+        .contact-submit-btn {
+            width: 100%;
+            margin-top: 4px;
+            padding: 11px 18px;
+            background-color: #24090B;
+            color: #FAF6EE;
+            border: none;
+            border-radius: 999px;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background-color 0.25s ease, transform 0.2s ease;
+        }
+
+        .contact-submit-btn:hover {
+            background-color: var(--blood-accent);
+            transform: translateY(-2px);
+        }
+
+        .contact-status-msg {
+            margin: 8px 0 0;
+            font-size: 0.78rem;
+            text-align: center;
+            color: var(--blood-main);
+            min-height: 16px;
+        }
+
+        /* Find Me Around di bawah */
+        .contact-socials-wrap {
+            margin-top: 22px;
+            text-align: center;
+            color: #FAF6EE;
+        }
+
+        .contact-socials-title {
+            margin: 0 0 10px;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            font-size: 1.02rem;
+            font-weight: bold;
+            color: #FAF6EE;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+        }
+
+        .contact-social-links {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 22px;
+            margin-bottom: 10px;
+        }
+
+        .contact-social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            color: #FAF6EE;
+            text-decoration: none;
+            border-radius: 8px;
+            background-color: rgba(24, 5, 7, 0.45);
+            transition: transform 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .contact-social-links a:hover {
+            transform: translateY(-3px);
+            color: #E2C8A8;
+            background-color: rgba(24, 5, 7, 0.75);
+        }
+
+        .contact-social-links svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        .contact-signoff {
+            margin: 0;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            font-style: italic;
+            font-size: 0.84rem;
+            color: #FAF6EE;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+        }
+
+        @media (max-width: 600px) {
+            .contact-stage {
+                padding: 24px 14px 28px;
+            }
+
+            .contact-form-card {
+                padding: 18px 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="binder-header">
+        <div class="binder-title-wrap">
+            <p class="binder-kicker">get in touch</p>
+            <h1 class="binder-heading clean-contact-heading">contact <span class="contact-title-phone" aria-hidden="true">&#128222;</span></h1>
+        </div>
+        <nav class="binder-tabs" aria-label="Portfolio Divider Tabs">
+            <a href="index.html" class="binder-tab">homepage</a>
+            <a href="biodata.html" class="binder-tab">biodata</a>
+            <a href="experience.html" class="binder-tab">experience</a>
+            <a href="education.html" class="binder-tab">education</a>
+            <a href="family.html" class="binder-tab">family</a>
+            <a href="gallery.html" class="binder-tab">gallery</a>
+            <a href="contact.html" class="binder-tab active">contact</a>
+        </nav>
+    </header>
+
+    <main class="binder-main">
+
+        <section class="contact-stage" aria-label="Contact Form with Leopard Wallpaper">
+
+            <!-- BACKGROUND WALLPAPER LEOPARD -->
+            <img src="images/leopard.png" alt="" class="contact-bg-wallpaper" aria-hidden="true">
+
+            <!-- PETAK MESSAGE DI TENGAH-TENGAH -->
+            <div class="contact-center-column">
+                <div class="contact-form-card">
+                    <h2 class="contact-form-title">Send Me a Message</h2>
+
+                    <form id="contactMessageForm" onsubmit="handleContactSubmit(event)">
+                        <div class="contact-field">
+                            <label for="senderName">Your Name</label>
+                            <input type="text" id="senderName" name="name" placeholder="Enter your name" required>
+                        </div>
+
+                        <div class="contact-field">
+                            <label for="senderEmail">Your Email</label>
+                            <input type="email" id="senderEmail" name="email" placeholder="Enter your email" required>
+                        </div>
+
+                        <div class="contact-field">
+                            <label for="senderMessage">Message</label>
+                            <textarea id="senderMessage" name="message" placeholder="Write your message..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="contact-submit-btn">Send Message &rarr;</button>
+                        <p id="contactStatusMsg" class="contact-status-msg" role="status"></p>
+                    </form>
+                </div>
+
+                <div class="contact-socials-wrap">
+                    <h3 class="contact-socials-title">Find Me Around</h3>
+                    <div class="contact-social-links" aria-label="Social Media Links">
+                        <!-- Instagram -->
+                        <a href="https://www.instagram.com/nourtyra/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/>
+                            </svg>
+                        </a>
+                        <!-- TikTok -->
+                        <a href="https://www.tiktok.com/@nourtyraaa" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                            </svg>
+                        </a>
+                    </div>
+                    <p class="contact-signoff">Thank you for stopping by. With love, Tyra.</p>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Nur Athirah binti Yusof. All Rights Reserved. Created by Tyra | IMD318</p>
+    </footer>
+
+    <script>
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            const nameInput = document.getElementById('senderName');
+            const statusEl = document.getElementById('contactStatusMsg');
+            const sender = nameInput && nameInput.value.trim() ? nameInput.value.trim() : 'there';
+
+            if (statusEl) {
+                statusEl.textContent = `Thank you, ${sender}! Your message preview is ready.`;
+            }
+            event.target.reset();
+        }
+    </script>
+
+</body>
+</html>

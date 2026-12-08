@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - Nur Athirah | IMD318</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* ==========================================
+           MATCHED BOLD GEORGIA ITALIC LOWERCASE HEADER TITLE ("my gallery 🌸")
+           ========================================== */
+        .clean-gallery-heading {
+            font-family: 'Georgia', 'Times New Roman', serif !important;
+            font-style: italic !important;
+            font-weight: 700 !important;
+            text-transform: lowercase !important;
+            letter-spacing: 0.02em;
+            line-height: 1.15;
+            padding: 6px 10px 4px;
+        }
+
+        .gallery-title-flower {
+            font-style: normal;
+            margin-left: 6px;
+        }
+
+        /* ==========================================
+           GALLERY PAGE — TOP 3x3 GRID WITH WALLPAPER + LEFT LACE + PLAIN CREAM RIGHT STRIP
+           ========================================== */
+        .gallery-top-grid-section {
+            position: relative;
+            background-color: #1A1412;
+            border: 1px solid var(--oat-border);
+            box-shadow: 0 12px 26px rgba(36, 9, 11, 0.22);
+            padding: 24px 26px 28px;
+            margin-bottom: 24px;
+            color: #F7F3EB;
+            overflow: hidden;
+        }
+
+        .grid-section-wallpaper {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            z-index: 0;
+            pointer-events: none;
+            border: none !important;
+            box-shadow: none !important;
+        }
+
+        .editorial-grid-header,
+        .editorial-pill-row,
+        .editorial-3x3-grid {
+            position: relative;
+            z-index: 2;
+        }
+
+        .editorial-grid-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+
+        .editorial-grid-brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .editorial-avatar-circle {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background-color: #4A0E15;
+            border: 1px solid rgba(247, 243, 235, 0.28);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .editorial-avatar-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            position: relative;
+            z-index: 2;
+        }
+
+        .editorial-avatar-monogram {
+            position: absolute;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            font-size: 1.4rem;
+            letter-spacing: 0.04em;
+            color: #F7F3EB;
+            z-index: 1;
+        }
+
+        .editorial-grid-titles h2 {
+            margin: 0;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            font-weight: 500;
+            font-size: 1.45rem;
+            line-height: 1.15;
+            color: #F7F3EB;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+        }
+
+        .editorial-grid-titles p {
+            margin: 3px 0 0;
+            font-family: 'Georgia', serif;
+            font-size: 0.82rem;
+            color: rgba(247, 243, 235, 0.82);
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+        }
+
+        .editorial-grid-actions-top {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #F7F3EB;
+            font-size: 1.15rem;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+        }
+
+        .editorial-pill-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .editorial-outline-btn {
+            background-color: rgba(26, 20, 18, 0.55);
+            color: #F7F3EB;
+            border: 1px solid rgba(247, 243, 235, 0.45);
+            border-radius: 8px;
+            padding: 8px 14px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-size: 0.88rem;
+            text-decoration: none;
+            text-align: center;
+            cursor: pointer;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .editorial-outline-btn:hover {
+            background-color: rgba(26, 20, 18, 0.82);
+            border-color: #F7F3EB;
+        }
+
+        .editorial-3x3-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .editorial-grid-tile {
+            position: relative;
+            aspect-ratio: 1 / 1;
+            background-color: #2A1617;
+            border: 1px solid rgba(247, 243, 235, 0.14);
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .editorial-grid-tile img,
+        .editorial-grid-tile video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.28s ease;
+        }
+
+        .editorial-grid-tile:hover img,
+        .editorial-grid-tile:hover video {
+            transform: scale(1.04);
+        }
+
+        /* ==========================================
+           GALLERY PAGE — LEFT LACE + PLAIN CREAM RIGHT + BLACK 5-SHOT STRIP
+           ========================================== */
+        .gallery-split-spread {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 760px;
+            border: 1px solid var(--oat-border);
+            box-shadow: 0 12px 26px rgba(36, 9, 11, 0.18);
+            overflow: hidden;
+        }
+
+        .gallery-bg-img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            z-index: 0;
+            pointer-events: none;
+            border: none !important;
+            box-shadow: none !important;
+        }
+
+        /* ---------- KIRI: LACE + 2 BINGKAI SETEM ATAS BAWAH ---------- */
+        .gallery-left-panel {
+            position: relative;
+            min-height: 760px;
+            padding: 36px 28px 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background-color: #3B0B11;
+        }
+
+        .stamp-scrapbook-wrap {
+            position: relative;
+            z-index: 2;
+            max-width: 410px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .stamp-top-caption {
+            margin: 0 0 -10px;
+            padding: 0;
+            border: none !important;
+            text-decoration: none !important;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            font-style: italic;
+            font-weight: 400;
+            font-size: 1.45rem;
+            color: #F7F3EB;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+            letter-spacing: 0.02em;
+        }
+
+        .postage-stamp-frame {
+            position: relative;
+            width: 86%;
+            padding: 13px;
+            background-color: #EFE8DA;
+            box-shadow: 0 12px 26px rgba(0, 0, 0, 0.42);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            --r: 6px;
+            -webkit-mask:
+                radial-gradient(var(--r) at var(--r) 0, transparent 98%, #000 100%) calc(var(--r) * -1) 0 / calc(var(--r) * 2) 100% repeat-x,
+                radial-gradient(var(--r) at var(--r) 100%, transparent 98%, #000 100%) calc(var(--r) * -1) 100% / calc(var(--r) * 2) 100% repeat-x,
+                radial-gradient(var(--r) at 0 var(--r), transparent 98%, #000 100%) 0 calc(var(--r) * -1) / 100% calc(var(--r) * 2) repeat-y,
+                radial-gradient(var(--r) at 100% var(--r), transparent 98%, #000 100%) 100% calc(var(--r) * -1) / 100% calc(var(--r) * 2) repeat-y;
+            mask:
+                radial-gradient(var(--r) at var(--r) 0, transparent 98%, #000 100%) calc(var(--r) * -1) 0 / calc(var(--r) * 2) 100% repeat-x,
+                radial-gradient(var(--r) at var(--r) 100%, transparent 98%, #000 100%) calc(var(--r) * -1) 100% / calc(var(--r) * 2) 100% repeat-x,
+                radial-gradient(var(--r) at 0 var(--r), transparent 98%, #000 100%) 0 calc(var(--r) * -1) / 100% calc(var(--r) * 2) repeat-y,
+                radial-gradient(var(--r) at 100% var(--r), transparent 98%, #000 100%) 100% calc(var(--r) * -1) / 100% calc(var(--r) * 2) repeat-y;
+            -webkit-mask-composite: source-in;
+            mask-composite: intersect;
+        }
+
+        .stamp-frame-top {
+            align-self: flex-start;
+            margin-left: 6px;
+            transform: rotate(-4.5deg);
+        }
+
+        .stamp-frame-top:hover {
+            transform: rotate(-1.5deg) scale(1.02);
+        }
+
+        .stamp-frame-bottom {
+            align-self: flex-end;
+            margin-right: 6px;
+            transform: rotate(5deg);
+        }
+
+        .stamp-frame-bottom:hover {
+            transform: rotate(2deg) scale(1.02);
+        }
+
+        .postage-stamp-frame img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            display: block;
+            cursor: pointer;
+            border: 1px solid rgba(36, 9, 11, 0.15);
+            background-color: #EFEAE2;
+        }
+
+        .stamp-sticker-heart {
+            position: absolute;
+            left: -12px;
+            top: 56%;
+            transform: translateY(-50%) rotate(-6deg);
+            z-index: 4;
+            background-color: #8A8175;
+            color: #F7F3EB;
+            font-size: 0.85rem;
+            line-height: 1;
+            padding: 7px 9px;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            pointer-events: none;
+        }
+
+        .stamp-sticker-tag {
+            position: absolute;
+            right: -10px;
+            top: 24%;
+            transform: rotate(3deg);
+            z-index: 4;
+            background-color: #8A8175;
+            color: #F7F3EB;
+            font-family: 'Georgia', serif;
+            font-style: italic;
+            font-size: 0.78rem;
+            padding: 4px 9px;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            pointer-events: none;
+        }
+
+        .stamp-bottom-code {
+            align-self: flex-start;
+            margin-top: -10px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: #F7F3EB;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
+        }
+
+        /* ---------- KANAN: PLAIN CREAM + STRIP HITAM KELUAR DARI BAR HITAM ---------- */
+        .gallery-right-panel {
+            position: relative;
+            min-height: 760px;
+            padding: 36px 24px 44px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            overflow: hidden;
+            background-color: #F7F5EE;
+        }
+
+        .photobooth-printer-unit {
+            position: relative;
+            z-index: 3;
+            width: 336px;
+            max-width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .printer-slot-box {
+            position: relative;
+            z-index: 8;
+            width: 100%;
+            height: 44px;
+            background-color: #EFEAE0;
+            border: 1px solid #D4CBB9;
+            border-radius: 7px;
+            box-shadow: 0 8px 18px rgba(36, 9, 11, 0.14);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 20px;
+        }
+
+        .printer-black-bar {
+            position: relative;
+            z-index: 9;
+            width: 244px;
+            max-width: 100%;
+            height: 12px;
+            background-color: #0D0B0B;
+            border-radius: 999px;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.95);
+        }
+
+        .photobooth-strip-wrapper {
+            position: relative;
+            z-index: 5;
+            width: 100%;
+            height: 555px;
+            margin-top: -16px;
+            padding-top: 16px;
+            display: flex;
+            justify-content: center;
+            overflow: hidden;
+            clip-path: inset(16px 0 0 0);
+        }
+
+        .photobooth-strip-card {
+            width: 192px;
+            height: fit-content;
+            background-color: #141213;
+            padding: 10px 10px 16px;
+            border: 1px solid rgba(247, 245, 238, 0.16);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            transform: translateY(-102%);
+            animation: stripFromBar 3.8s cubic-bezier(0.22, 0.88, 0.32, 1) 0.35s forwards;
+        }
+
+        @keyframes stripFromBar {
+            0% {
+                transform: translateY(-102%);
+            }
+            100% {
+                transform: translateY(0%);
+            }
+        }
+
+        .photobooth-frame-shot {
+            width: 100%;
+            height: 88px;
+            overflow: hidden;
+            cursor: pointer;
+            border: 1px solid rgba(247, 245, 238, 0.14);
+            background-color: #1F1B1C;
+        }
+
+        .photobooth-frame-shot img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.25s ease;
+        }
+
+        .photobooth-frame-shot:hover img {
+            transform: scale(1.05);
+        }
+
+        .photobooth-strip-footer {
+            margin-top: 2px;
+            text-align: center;
+            font-family: 'Georgia', serif;
+            font-style: italic;
+            font-size: 0.72rem;
+            color: #F2ECE1;
+            line-height: 1.3;
+        }
+
+        .reprint-strip-btn {
+            position: relative;
+            z-index: 9;
+            margin-top: 10px;
+            background-color: #2B2220;
+            color: #F7F5EE;
+            border: 1px solid rgba(43, 34, 32, 0.35);
+            padding: 5px 12px;
+            font-family: 'Georgia', serif;
+            font-style: italic;
+            font-size: 0.78rem;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .reprint-strip-btn:hover {
+            background-color: #141213;
+            transform: translateY(-1px);
+        }
+
+        /* ---------- MODAL PREVIEW FOTO & VIDEO ---------- */
+        .gallery-modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 999;
+            background-color: rgba(20, 4, 6, 0.82);
+            justify-content: center;
+            align-items: center;
+            padding: 18px;
+        }
+
+        .gallery-modal-backdrop.open {
+            display: flex;
+        }
+
+        .gallery-modal-card {
+            max-width: 520px;
+            width: 100%;
+            background-color: var(--oat-sheet);
+            border: 3px solid var(--blood-main);
+            padding: 18px;
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
+            color: var(--ink-dark);
+        }
+
+        .gallery-modal-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            border-bottom: 1px solid var(--oat-border);
+            padding-bottom: 8px;
+        }
+
+        .gallery-modal-head h3 {
+            margin: 0;
+            font-family: 'Georgia', serif;
+            font-style: italic;
+            font-size: 1.25rem;
+            color: var(--blood-main);
+        }
+
+        .gallery-modal-close {
+            background-color: var(--blood-main);
+            color: var(--oat-ivory);
+            border: none;
+            padding: 5px 11px;
+            cursor: pointer;
+            font-size: 0.82rem;
+        }
+
+        .gallery-modal-card img,
+        .gallery-modal-card video {
+            width: 100%;
+            max-height: 380px;
+            object-fit: cover;
+            display: block;
+            margin-bottom: 10px;
+            border: 1px solid var(--oat-border);
+            background-color: #141213;
+        }
+
+        .gallery-modal-card p {
+            margin: 0;
+            font-family: 'Georgia', serif;
+            font-size: 0.86rem;
+            line-height: 1.45;
+            color: var(--ink-muted);
+        }
+
+        /* Kekalkan huruf biasa / kecil tanpa uppercase dari style.css */
+        .editorial-outline-btn,
+        .reprint-strip-btn,
+        .gallery-modal-close,
+        .stamp-bottom-code,
+        .photobooth-strip-footer {
+            text-transform: none !important;
+            letter-spacing: normal;
+        }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 860px) {
+            .gallery-top-grid-section {
+                padding: 18px 16px 22px;
+            }
+
+            .editorial-grid-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .editorial-grid-actions-top {
+                align-self: flex-end;
+                margin-top: -38px;
+            }
+
+            .gallery-split-spread {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-left-panel,
+            .gallery-right-panel {
+                min-height: 620px;
+                padding: 28px 18px 34px;
+            }
+
+            .postage-stamp-frame img {
+                height: 195px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="binder-header">
+        <div class="binder-title-wrap">
+            <p class="binder-kicker">a collection of sweet memories</p>
+            <h1 class="binder-heading clean-gallery-heading">my gallery <span class="gallery-title-flower" aria-hidden="true">&#127800;</span></h1>
+        </div>
+        <nav class="binder-tabs" aria-label="Portfolio Divider Tabs">
+            <a href="index.html" class="binder-tab">homepage</a>
+            <a href="biodata.html" class="binder-tab">biodata</a>
+            <a href="experience.html" class="binder-tab">experience</a>
+            <a href="education.html" class="binder-tab">education</a>
+            <a href="family.html" class="binder-tab">family</a>
+            <a href="gallery.html" class="binder-tab active">gallery</a>
+            <a href="contact.html" class="binder-tab">contact</a>
+        </nav>
+    </header>
+
+    <main class="binder-main">
+
+        <!-- ATAS: 3x3 GRID SHOWCASE + WALLPAPER BELAKANG -->
+        <section class="gallery-top-grid-section" aria-label="Gallery 3x3 Grid Showcase">
+            <img src="images/burgundy wlpp.jpg" alt="" aria-hidden="true" class="grid-section-wallpaper" onerror="this.style.display='none'">
+
+            <div class="editorial-grid-header">
+                <div class="editorial-grid-brand">
+                    <div class="editorial-avatar-circle">
+                        <span class="editorial-avatar-monogram" aria-hidden="true">T</span>
+                        <img src="images/pink street.jpeg" alt="Gallery Grid Icon" onerror="this.style.display='none'">
+                    </div>
+                    <div class="editorial-grid-titles">
+                        <h2>Tyra&rsquo;s Archive</h2>
+                        <p>tyrasarchive.zine</p>
+                    </div>
+                </div>
+
+                <div class="editorial-grid-actions-top" aria-hidden="true">
+                    <span>&#8853;</span>
+                    <span>&#8942;</span>
+                </div>
+            </div>
+
+            <div class="editorial-pill-row">
+                <button type="button" class="editorial-outline-btn" onclick="openRandomGridShot()">
+                    Random Shot
+                </button>
+                <button type="button" class="editorial-outline-btn" onclick="jumpToPhotoboothAndPrint()">
+                    Print Photobooth
+                </button>
+            </div>
+
+            <div class="editorial-3x3-grid">
+                <div class="editorial-grid-tile" onclick="openGalleryModal('images/khad.jpeg', 'Archive 01', 'Grid tile 01.')">
+                    <img src="images/khad.jpeg" alt="Archive 01" onerror="this.style.display='none'">
+                </div>
+                <div class="editorial-grid-tile" onclick="openGalleryModal('images/qeela.jpeg', 'Archive 02', 'Grid tile 02.')">
+                    <img src="images/qeela.jpeg" alt="Archive 02" onerror="this.style.display='none'">
+                </div>
+                <div class="editorial-grid-tile" onclick="openGalleryModal('images/dani band.jpeg', 'Archive 03', 'Grid tile 03.')">
+                    <img src="images/dani band.jpeg" alt="Archive 03" onerror="this.style.display='none'">
+                </div>
+                <!-- GRID 3x3 NO. 4 (VIDEO ANEEQ) -->
+                <div class="editorial-grid-tile" onclick="openGalleryModal('video/vid aneeq-h264.mp4', 'Archive 04', 'Random shot video clip.', 'video')">
+                    <video src="video/vid aneeq-h264.mp4" muted autoplay loop playsinline preload="metadata"></video>
+                </div>
+                <div class="editorial-grid-tile" onclick="openGalleryModal('images/nuyin.jpeg', 'Archive 05', 'Grid tile 05.')">
+                    <img src="images/nuyin.jpeg" alt="Archive 05" onerror="this.style.display='none'">
+                </div>
+                <div class="editorial-grid-tile" onclick="openGalleryModal('images/sayder.jpeg', 'Archive 06', 'Grid tile 06.')">
+                    <img src="images/sayder.jpeg" alt="Archive 06" onerror="this.style.display='none'">
+                </div>
+                <div class="editorial-grid-tile" onclick="openGalleryModal('images/si khad.jpeg', 'Archive 07', 'Grid tile 07.')">
+                    <img src="images/si khad.jpeg" alt="Archive 07" onerror="this.style.display='none'">
+                </div>
+                <div class="editorial-grid-tile" onclick="openGalleryModal('images/yin kembara.jpeg', 'Archive 08', 'Grid tile 08.')">
+                    <img src="images/yin kembara.jpeg" alt="Archive 08" onerror="this.style.display='none'">
+                </div>
+                <div class="editorial-grid-tile" onclick="openGalleryModal('images/mek.jpeg', 'Archive 09', 'Grid tile 09.')">
+                    <img src="images/mek.jpeg" alt="Archive 09" onerror="this.style.display='none'">
+                </div>
+            </div>
+        </section>
+
+        <!-- BAWAH: KIRI LACE + KANAN PLAIN CREAM & STRIP HITAM -->
+        <section id="gallerySplitBottom" class="gallery-split-spread" aria-label="Gallery Split Spread">
+
+            <!-- KIRI: Lace + 2 Bingkai Setem Atas Bawah -->
+            <div class="gallery-left-panel">
+                <img src="images/lace burgundy.jpg" alt="" aria-hidden="true" class="gallery-bg-img" onerror="this.style.display='none'">
+
+                <div class="stamp-scrapbook-wrap">
+                    <p class="stamp-top-caption">24/7 with us.</p>
+
+                    <div class="postage-stamp-frame stamp-frame-top">
+                        <span class="stamp-sticker-heart" aria-hidden="true">&hearts;</span>
+                        <span class="stamp-sticker-tag">favorite moments.</span>
+                        <img src="images/trio 1.jpeg" alt="Gallery Moment 01" onclick="openGalleryModal(this.src, '24/7 With Us — 01', 'First gallery snapshot.')">
+                    </div>
+
+                    <div class="postage-stamp-frame stamp-frame-bottom">
+                        <img src="images/trio 2.jpeg" alt="Gallery Moment 02" onclick="openGalleryModal(this.src, '24/7 With Us — 02', 'Second gallery snapshot.')">
+                    </div>
+
+                    <span class="stamp-bottom-code">&copy; 0910</span>
+                </div>
+            </div>
+
+            <!-- KANAN: Plain Cream + Strip Hitam Keluar Dari Bar Hitam -->
+            <div class="gallery-right-panel">
+                <div class="photobooth-printer-unit">
+                    <div class="printer-slot-box" aria-hidden="true">
+                        <div class="printer-black-bar"></div>
+                    </div>
+
+                    <div class="photobooth-strip-wrapper">
+                        <div id="photoboothStrip" class="photobooth-strip-card">
+                            <div class="photobooth-frame-shot" onclick="openGalleryModal('images/pb-1.jpg', 'Photobooth Shot 01', 'Fresh off the photobooth strip.')">
+                                <img src="images/ims.jpeg" alt="Photobooth Shot 01">
+                            </div>
+                            <div class="photobooth-frame-shot" onclick="openGalleryModal('images/pb-2.jpg', 'Photobooth Shot 02', 'Fresh off the photobooth strip.')">
+                                <img src="images/cam.jpeg" alt="Photobooth Shot 02">
+                            </div>
+                            <div class="photobooth-frame-shot" onclick="openGalleryModal('images/pb-3.jpg', 'Photobooth Shot 03', 'Fresh off the photobooth strip.')">
+                                <img src="images/sem raya.jpeg" alt="Photobooth Shot 03">
+                            </div>
+                            <div class="photobooth-frame-shot" onclick="openGalleryModal('images/pb-4.jpg', 'Photobooth Shot 04', 'Fresh off the photobooth strip.')">
+                                <img src="images/matcha date.jpeg" alt="Photobooth Shot 04">
+                            </div>
+                            <div class="photobooth-frame-shot" onclick="openGalleryModal('images/pb-5.jpg', 'Photobooth Shot 05', 'Fresh off the photobooth strip.')">
+                                <img src="images/sem bape tah.jpeg" alt="Photobooth Shot 05">
+                            </div>
+
+                            <div class="photobooth-strip-footer">
+                                always on my mind &bull; little keepsakes
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="button" class="reprint-strip-btn" onclick="replayPhotoboothPrint()">
+                        &#8635; Print Strip Again
+                    </button>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Modal Preview Foto & Video -->
+    <div id="galleryPhotoModal" class="gallery-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="galleryModalTitle">
+        <div class="gallery-modal-card">
+            <div class="gallery-modal-head">
+                <h3 id="galleryModalTitle">Gallery Snapshot</h3>
+                <button type="button" class="gallery-modal-close" onclick="closeGalleryModal()">Close &times;</button>
+            </div>
+            <img id="galleryModalImg" src="" alt="" style="display: none;">
+            <video id="galleryModalVideo" src="" controls playsinline preload="auto" style="display: none;"></video>
+            <p id="galleryModalCaption"></p>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 All Rights Reserved. Created by Tyra | IMD318</p>
+    </footer>
+
+    <script>
+        const galModal = document.getElementById('galleryPhotoModal');
+        const galTitle = document.getElementById('galleryModalTitle');
+        const galImg = document.getElementById('galleryModalImg');
+        const galVideo = document.getElementById('galleryModalVideo');
+        const galCaption = document.getElementById('galleryModalCaption');
+        const pbStrip = document.getElementById('photoboothStrip');
+
+        const gridShots = [
+            { src: 'images/khad.jpeg', title: 'Archive 01', caption: 'Grid tile 01.', type: 'image' },
+            { src: 'images/qeela.jpeg', title: 'Archive 02', caption: 'Grid tile 02.', type: 'image' },
+            { src: 'images/dani band.jpeg', title: 'Archive 03', caption: 'Grid tile 03.', type: 'image' },
+            { src: 'video/vid aneeq-h264.mp4', title: 'Archive 04', caption: 'Random shot video clip.', type: 'video' },
+            { src: 'images/nuyin.jpeg', title: 'Archive 05', caption: 'Grid tile 05.', type: 'image' },
+            { src: 'images/sayder.jpeg', title: 'Archive 06', caption: 'Grid tile 06.', type: 'image' },
+            { src: 'images/si khad.jpeg', title: 'Archive 07', caption: 'Grid tile 07.', type: 'image' },
+            { src: 'images/yin kembara.jpeg', title: 'Archive 08', caption: 'Grid tile 08.', type: 'image' },
+            { src: 'images/mek.jpeg', title: 'Archive 09', caption: 'Grid tile 09.', type: 'image' }
+        ];
+
+        function startModalVideoWithSound() {
+            galVideo.muted = false;
+            galVideo.volume = 1;
+            const playPromise = galVideo.play();
+            if (playPromise && typeof playPromise.catch === 'function') {
+                playPromise.catch(() => {});
+            }
+        }
+
+        function openGalleryModal(src, title, caption, type = 'image') {
+            galTitle.textContent = title;
+            galCaption.textContent = caption;
+
+            if (type === 'video') {
+                galImg.style.display = 'none';
+                galImg.src = '';
+                galVideo.style.display = 'block';
+                galVideo.muted = false;
+                galVideo.volume = 1;
+                galVideo.onloadedmetadata = startModalVideoWithSound;
+                galVideo.oncanplay = startModalVideoWithSound;
+                galVideo.src = src;
+                galVideo.load();
+                startModalVideoWithSound();
+            } else {
+                galVideo.pause();
+                galVideo.onloadedmetadata = null;
+                galVideo.oncanplay = null;
+                galVideo.removeAttribute('src');
+                galVideo.load();
+                galVideo.style.display = 'none';
+                galImg.style.display = 'block';
+                galImg.src = src;
+                galImg.alt = title;
+            }
+
+            galModal.classList.add('open');
+        }
+
+        function closeGalleryModal() {
+            galModal.classList.remove('open');
+            galVideo.pause();
+        }
+
+        function openRandomGridShot() {
+            const pick = gridShots[Math.floor(Math.random() * gridShots.length)];
+            openGalleryModal(pick.src, pick.title, pick.caption, pick.type);
+        }
+
+        function replayPhotoboothPrint() {
+            pbStrip.style.animation = 'none';
+            void pbStrip.offsetWidth;
+            pbStrip.style.animation = 'stripFromBar 3.8s cubic-bezier(0.22, 0.88, 0.32, 1) 0.1s forwards';
+        }
+
+        function jumpToPhotoboothAndPrint() {
+            const target = document.getElementById('gallerySplitBottom');
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+            setTimeout(replayPhotoboothPrint, 350);
+        }
+
+        galModal.addEventListener('click', function (e) {
+            if (e.target === galModal) closeGalleryModal();
+        });
+    </script>
+
+</body>
+</html>
